@@ -825,10 +825,9 @@ export class SymSpell {
   // create a non-unique wordlist from sample text
   private parseWords(text: string): string[] {
     // C# regex: [''\w-[_]]+ — word chars minus underscore, plus apostrophes
-    // \p{L} matches any Unicode letter (Latin, Cyrillic, CJK, etc.)
-    // \p{N} matches any Unicode digit
-    // This excludes underscore (matching C# character class subtraction [\w-[_]])
-    const matches = text.toLowerCase().match(/['\u2019\p{L}\p{N}]+/gu);
+    // \p{L} = Unicode letters, \p{N} = Unicode digits, \p{M} = combining marks
+    // This matches C# \w (letters, digits, combining marks, connector punctuation) minus underscore
+    const matches = text.toLowerCase().match(/['\u2019\p{L}\p{N}\p{M}]+/gu);
     if (!matches) return [];
     return matches;
   }
@@ -875,17 +874,8 @@ export class SymSpell {
 }
 
 // Helper: rough equivalent of C# Char.IsPunctuation
+// Equivalent of C# Char.IsPunctuation — uses Unicode property escape
+const punctuationRegex = /\p{P}/u;
 function isPunctuation(ch: string): boolean {
-  const code = ch.charCodeAt(0);
-  // Common ASCII punctuation ranges
-  return (
-    (code >= 0x21 && code <= 0x2f) || // !"#$%&'()*+,-./
-    (code >= 0x3a && code <= 0x40) || // :;<=>?@
-    (code >= 0x5b && code <= 0x60) || // [\]^_`
-    (code >= 0x7b && code <= 0x7e) || // {|}~
-    // Unicode general punctuation
-    (code >= 0x2000 && code <= 0x206f) ||
-    // CJK symbols and punctuation
-    (code >= 0x3000 && code <= 0x303f)
-  );
+  return punctuationRegex.test(ch);
 }

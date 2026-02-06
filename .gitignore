@@ -1,1 +1,4 @@
 moarcode/
+SymSpell/
+symspell-ts/node_modules/
+symspell-ts/dist/
