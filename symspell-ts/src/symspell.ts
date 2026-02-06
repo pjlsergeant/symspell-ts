@@ -202,7 +202,7 @@ export class SymSpell {
     if (maxDictionaryEditDistance < 0) throw new RangeError("maxDictionaryEditDistance must be >= 0");
     if (prefixLength < 1 || prefixLength <= maxDictionaryEditDistance) throw new RangeError("prefixLength must be > maxDictionaryEditDistance");
     if (countThreshold < 0) throw new RangeError("countThreshold must be >= 0");
-    if (compactLevel > 16) throw new RangeError("compactLevel must be <= 16");
+    if (compactLevel < 0 || compactLevel > 16) throw new RangeError("compactLevel must be >= 0 and <= 16");
 
     this.initialCapacity = initialCapacity;
     this.words = new Map();
@@ -292,10 +292,11 @@ export class SymSpell {
     if (corpus.charCodeAt(0) === 0xFEFF) corpus = corpus.substring(1);
     const staging = new SuggestionStage(16384);
     const lines = corpus.split(/\r?\n/);
+    const minParts = Math.max(termIndex, countIndex) + 1;
     for (const line of lines) {
       if (!line) continue;
       const lineParts = separator !== undefined ? line.split(separator) : line.split(/\s+/);
-      if (lineParts.length >= 2) {
+      if (lineParts.length >= minParts) {
         const key = lineParts[termIndex];
         const count = parseInt(lineParts[countIndex], 10);
         if (!isNaN(count)) {
@@ -317,11 +318,11 @@ export class SymSpell {
     const lines = corpus.split(/\r?\n/);
     // if default (whitespace) separator, take 2 term parts; otherwise take only one
     const isDefault = separator === undefined;
-    const linePartsLength = isDefault ? 3 : 2;
+    const minParts = isDefault ? Math.max(termIndex + 2, countIndex + 1) : Math.max(termIndex, countIndex) + 1;
     for (const line of lines) {
       if (!line) continue;
       const lineParts = isDefault ? line.split(/\s+/) : line.split(separator);
-      if (lineParts.length >= linePartsLength) {
+      if (lineParts.length >= minParts) {
         const key = isDefault ? lineParts[termIndex] + " " + lineParts[termIndex + 1] : lineParts[termIndex];
         const count = parseInt(lineParts[countIndex], 10);
         if (!isNaN(count)) {

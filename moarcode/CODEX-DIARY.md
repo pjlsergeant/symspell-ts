@@ -147,3 +147,17 @@ Findings:
 
 Risks/Test Gaps:
 - No tests cover negative constructor inputs or invalid dictionary index arguments, so these error paths are untested.
+
+---
+
+## 2026-02-06 21:25:49 UTC
+
+Summary: Reviewed current implementation and extended-tests additions. Found two input-validation bugs still present and a plan/documentation mismatch.
+
+Findings:
+- `compactLevel` still accepts negative values in `SymSpell` constructor, which yields invalid `compactMask` values because JS bit shifts with negative counts wrap modulo 32. In C#, `compactLevel` is a `byte` (non-negative). Add a lower-bound check (`compactLevel >= 0`) or clamp to `0`. `symspell-ts/src/symspell.ts:199-214`.
+- `loadDictionary`/`loadBigramDictionary` do not validate `termIndex`/`countIndex` bounds (and `termIndex + 1` for bigrams). If indices are out of range, `key` becomes `undefined`, leading to runtime errors (`createDictionaryEntry` reads `key.length`) or incorrect `"undefined"` bigram keys. Add explicit index checks or throw a clear error. `symspell-ts/src/symspell.ts:290-334`.
+- Plan deviation: `moarcode/IMPLEMENTATION.md` still shows M1–M8 tasks unchecked despite implementation and tests being present, leaving the plan out of sync with actual progress.
+
+Risks/Test Gaps:
+- No tests cover negative constructor inputs or invalid dictionary index arguments, so these failure modes remain untested.

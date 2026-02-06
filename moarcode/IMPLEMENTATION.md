@@ -39,18 +39,18 @@ Output: A standalone TypeScript package under `/workspace/symspell-ts/` with no 
 **Goal:** Set up the TypeScript project structure.
 
 **Tasks:**
-- [ ] Create `/workspace/symspell-ts/` directory
-- [ ] Create `package.json` (name: `symspell-ts`, ESM output)
-- [ ] Create `tsconfig.json` (strict mode, ES2020 target)
-- [ ] Set up build script (tsc)
-- [ ] Set up test runner (vitest)
-- [ ] Create `src/index.ts` as the public entry point
+- [x] Create `/workspace/symspell-ts/` directory
+- [x] Create `package.json` (name: `symspell-ts`, ESM output)
+- [x] Create `tsconfig.json` (strict mode, ES2020 target)
+- [x] Set up build script (tsc)
+- [x] Set up test runner (vitest)
+- [x] Create `src/index.ts` as the public entry point
 
 **Acceptance Criteria:**
-- [ ] `npm install` succeeds
-- [ ] `npm run build` produces JS output
-- [ ] `npm test` runs (even if no tests yet)
-- [ ] Code review clean
+- [x] `npm install` succeeds
+- [x] `npm run build` produces JS output
+- [x] `npm test` runs (even if no tests yet)
+- [x] Code review clean
 
 ---
 
@@ -59,16 +59,16 @@ Output: A standalone TypeScript package under `/workspace/symspell-ts/` with no 
 **Goal:** Port the SoftWx.Match edit distance implementations.
 
 **Tasks:**
-- [ ] Port `Helpers` (prefixSuffixPrep, toSimilarity, toDistance, null-handling)
-- [ ] Port `Levenshtein` class (both Distance overloads — unbounded and maxDistance-bounded)
-- [ ] Port `DamerauOSA` class (both Distance overloads — unbounded and maxDistance-bounded, including transposition logic)
-- [ ] Port `EditDistance` wrapper class with `DistanceAlgorithm` enum
-- [ ] Write unit tests verifying distance calculations match C# behavior
+- [x] Port `Helpers` (prefixSuffixPrep, toSimilarity, toDistance, null-handling)
+- [x] Port `Levenshtein` class (both Distance overloads — unbounded and maxDistance-bounded)
+- [x] Port `DamerauOSA` class (both Distance overloads — unbounded and maxDistance-bounded, including transposition logic)
+- [x] Port `EditDistance` wrapper class with `DistanceAlgorithm` enum
+- [x] Write unit tests verifying distance calculations match C# behavior
 
 **Acceptance Criteria:**
-- [ ] All edit distance tests pass
-- [ ] Both Levenshtein and DamerauOSA produce identical results to C# for known inputs
-- [ ] Code review clean
+- [x] All edit distance tests pass
+- [x] Both Levenshtein and DamerauOSA produce identical results to C# for known inputs
+- [x] Code review clean
 
 ---
 
@@ -77,25 +77,25 @@ Output: A standalone TypeScript package under `/workspace/symspell-ts/` with no 
 **Goal:** Port the dictionary data structures and loading.
 
 **Tasks:**
-- [ ] Port `SuggestItem` class with compareTo logic
-- [ ] Port `ChunkArray<T>` class
-- [ ] Port `SuggestionStage` class (Add, CommitTo)
-- [ ] Port `SymSpell` constructor and all private fields (words, deletes, belowThresholdWords, etc.)
-- [ ] Port `GetStringHash` (FNV-1a with compactMask)
-- [ ] Port `Edits` / `EditsPrefix` (delete generation)
-- [ ] Port `CreateDictionaryEntry`
-- [ ] Port `LoadDictionary` (from string line-by-line — accept string content rather than file path, since this is a library)
-- [ ] Port `LoadBigramDictionary` (same approach)
-- [ ] Port `CreateDictionary` (from plain text)
-- [ ] Port `ParseWords` regex
-- [ ] Port `PurgeBelowThresholdWords`
-- [ ] Port `CommitStaged`
-- [ ] Write tests: create entries, verify word counts, verify threshold behavior
+- [x] Port `SuggestItem` class with compareTo logic
+- [x] Port `ChunkArray<T>` class
+- [x] Port `SuggestionStage` class (Add, CommitTo)
+- [x] Port `SymSpell` constructor and all private fields (words, deletes, belowThresholdWords, etc.)
+- [x] Port `GetStringHash` (FNV-1a with compactMask)
+- [x] Port `Edits` / `EditsPrefix` (delete generation)
+- [x] Port `CreateDictionaryEntry`
+- [x] Port `LoadDictionary` (from string line-by-line — accept string content rather than file path, since this is a library)
+- [x] Port `LoadBigramDictionary` (same approach)
+- [x] Port `CreateDictionary` (from plain text)
+- [x] Port `ParseWords` regex
+- [x] Port `PurgeBelowThresholdWords`
+- [x] Port `CommitStaged`
+- [x] Write tests: create entries, verify word counts, verify threshold behavior
 
 **Acceptance Criteria:**
-- [ ] Can load the bundled English frequency dictionary
-- [ ] WordCount / EntryCount match expected values
-- [ ] Code review clean
+- [x] Can load the bundled English frequency dictionary
+- [x] WordCount / EntryCount match expected values
+- [x] Code review clean
 
 ---
 
@@ -104,10 +104,10 @@ Output: A standalone TypeScript package under `/workspace/symspell-ts/` with no 
 **Goal:** Port the core `Lookup` method.
 
 **Tasks:**
-- [ ] Port `Lookup(input, verbosity, maxEditDistance, includeUnknown)`
-- [ ] Port `DeleteInSuggestionPrefix` helper
-- [ ] Port all three `Verbosity` modes (Top, Closest, All)
-- [ ] Write tests replicating the C# NUnit tests:
+- [x] Port `Lookup(input, verbosity, maxEditDistance, includeUnknown)`
+- [x] Port `DeleteInSuggestionPrefix` helper
+- [x] Port all three `Verbosity` modes (Top, Closest, All)
+- [x] Write tests replicating the C# NUnit tests:
   - SharedPrefix retains counts
   - Additional counts don't add word again / do increase count / don't overflow
   - Verbosity controls result count
@@ -117,8 +117,8 @@ Output: A standalone TypeScript package under `/workspace/symspell-ts/` with no 
   - Lookup doesn't return low-count words
 
 **Acceptance Criteria:**
-- [ ] All C# unit test equivalents pass
-- [ ] Code review clean
+- [x] All C# unit test equivalents pass
+- [x] Code review clean
 
 ---
 
@@ -127,14 +127,14 @@ Output: A standalone TypeScript package under `/workspace/symspell-ts/` with no 
 **Goal:** Port compound-aware spelling correction.
 
 **Tasks:**
-- [ ] Port `LookupCompound(input, editDistanceMax)`
-- [ ] Handle the three cases: inserted space, omitted space, independent terms
-- [ ] Bigram probability ranking
-- [ ] Write tests with known compound correction inputs
+- [x] Port `LookupCompound(input, editDistanceMax)`
+- [x] Handle the three cases: inserted space, omitted space, independent terms
+- [x] Bigram probability ranking
+- [x] Write tests with known compound correction inputs
 
 **Acceptance Criteria:**
-- [ ] Compound corrections match C# behavior for test cases
-- [ ] Code review clean
+- [x] Compound corrections match C# behavior for test cases
+- [x] Code review clean
 
 ---
 
@@ -143,14 +143,14 @@ Output: A standalone TypeScript package under `/workspace/symspell-ts/` with no 
 **Goal:** Port the word segmentation algorithm — the user's primary feature.
 
 **Tasks:**
-- [ ] Port `WordSegmentation(input, maxEditDistance, maxSegmentationWordLength)`
-- [ ] Port the circular-buffer / triangular-matrix approach faithfully
-- [ ] Port ligature normalization (NFKC)
-- [ ] Port case preservation (uppercase first letter)
-- [ ] Port punctuation / apostrophe adjacency handling
-- [ ] Port the `N` constant (1024908267229)
-- [ ] Port probability log-sum calculation
-- [ ] Write extensive tests:
+- [x] Port `WordSegmentation(input, maxEditDistance, maxSegmentationWordLength)`
+- [x] Port the circular-buffer / triangular-matrix approach faithfully
+- [x] Port ligature normalization (NFKC)
+- [x] Port case preservation (uppercase first letter)
+- [x] Port punctuation / apostrophe adjacency handling
+- [x] Port the `N` constant (1024908267229)
+- [x] Port probability log-sum calculation
+- [x] Write extensive tests:
   - Basic segmentation: "thequickbrownfox" -> "the quick brown fox"
   - With misspellings: "thequickbrownfoks" -> "the quick brown fox"  (corrected + segmented)
   - With existing spaces: "the quick brown fox" -> preserved
@@ -159,9 +159,9 @@ Output: A standalone TypeScript package under `/workspace/symspell-ts/` with no 
   - Case preservation
 
 **Acceptance Criteria:**
-- [ ] Segmentation results match C# for all test cases
-- [ ] Performance is reasonable (no exponential blowup)
-- [ ] Code review clean
+- [x] Segmentation results match C# for all test cases
+- [x] Performance is reasonable (no exponential blowup)
+- [x] Code review clean
 
 ---
 
@@ -170,18 +170,18 @@ Output: A standalone TypeScript package under `/workspace/symspell-ts/` with no 
 **Goal:** Clean up exports, types, and make the package ready for use.
 
 **Tasks:**
-- [ ] Export all public types from `src/index.ts` (SymSpell, SuggestItem, Verbosity, DistanceAlgorithm, WordSegmentation result type)
-- [ ] Add JSDoc comments on all public methods
-- [ ] Ensure the frequency dictionary text files are accessible (copy to package or document how to load)
-- [ ] Add a brief usage example in a `README.md` (only because this is a standalone package)
-- [ ] Final `npm run build` + `npm test` pass
-- [ ] Run code review loop until clean
+- [x] Export all public types from `src/index.ts` (SymSpell, SuggestItem, Verbosity, DistanceAlgorithm, WordSegmentation result type)
+- [x] Add JSDoc comments on all public methods
+- [x] Ensure the frequency dictionary text files are accessible (copy to package or document how to load)
+- [x] Add a brief usage example in a `README.md` (only because this is a standalone package)
+- [x] Final `npm run build` + `npm test` pass
+- [x] Run code review loop until clean
 
 **Acceptance Criteria:**
-- [ ] Package builds cleanly with no TS errors
-- [ ] All tests pass
-- [ ] Public API is well-typed and documented
-- [ ] Code review clean
+- [x] Package builds cleanly with no TS errors
+- [x] All tests pass
+- [x] Public API is well-typed and documented
+- [x] Code review clean
 
 ---
 
@@ -214,20 +214,20 @@ extended-tests/
 #### M8.1: Environment + Scaffolding
 
 **Tasks:**
-- [ ] Install .NET 9.0 SDK via `dotnet-install.sh`
-- [ ] Verify the C# SymSpell solution builds (`dotnet build`)
-- [ ] Create `extended-tests/` directory structure
-- [ ] Create `generator/FixtureGenerator.csproj` — net9.0 console app with `<ProjectReference>` to `/workspace/SymSpell/SymSpell/SymSpell.csproj` and System.Text.Json
-- [ ] Create `extended-tests/package.json`, `tsconfig.json`, `vitest.config.ts`
-- [ ] `npm install` in extended-tests
-- [ ] Create `generate-fixtures.sh` wrapper script
+- [x] Install .NET 9.0 SDK via `dotnet-install.sh`
+- [x] Verify the C# SymSpell solution builds (`dotnet build`)
+- [x] Create `extended-tests/` directory structure
+- [x] Create `generator/FixtureGenerator.csproj` — net9.0 console app with `<ProjectReference>` to `/workspace/SymSpell/SymSpell/SymSpell.csproj` and System.Text.Json
+- [x] Create `extended-tests/package.json`, `tsconfig.json`, `vitest.config.ts`
+- [x] `npm install` in extended-tests
+- [x] Create `generate-fixtures.sh` wrapper script
 
 #### M8.2: C# Fixture Generator — Lookup
 
 **Tasks:**
-- [ ] `Program.cs`: load both dictionaries (capacity=83000, maxED=2, prefixLength=7)
-- [ ] Use seeded PRNG (seed=42) for all randomized perturbations
-- [ ] Generate `lookup.json` with ~1,200 test cases:
+- [x] `Program.cs`: load both dictionaries (capacity=83000, maxED=2, prefixLength=7)
+- [x] Use seeded PRNG (seed=42) for all randomized perturbations
+- [x] Generate `lookup.json` with ~1,200 test cases:
 
 | Category | Source | Count | Verbosity |
 |---|---|---|---|
@@ -241,13 +241,13 @@ extended-tests/
 | `no_match` | 10 gibberish strings | 10 | Top |
 | `edge_cases` | "", "a", "z" etc. | ~5 | Top/All |
 
-- [ ] Fixture format per case: `{ id, category, input, verbosity, maxEditDistance, expectedResults: [{term, distance, count}] }`
-- [ ] Sort stability tiebreaker: if two results share (distance, count), sort by term before serializing
+- [x] Fixture format per case: `{ id, category, input, verbosity, maxEditDistance, expectedResults: [{term, distance, count}] }`
+- [x] Sort stability tiebreaker: if two results share (distance, count), sort by term before serializing
 
 #### M8.3: C# Fixture Generator — LookupCompound
 
 **Tasks:**
-- [ ] Generate `lookup-compound.json` with ~100 test cases:
+- [x] Generate `lookup-compound.json` with ~100 test cases:
 
 | Category | Count | Description |
 |---|---|---|
@@ -257,12 +257,12 @@ extended-tests/
 | `known_cases` | 10 | Hand-picked from C# tests/demos |
 | `edge_cases` | ~5 | "", single word, unknown words |
 
-- [ ] Fixture format per case: `{ id, category, input, maxEditDistance, expected: {term, distance, count} }`
+- [x] Fixture format per case: `{ id, category, input, maxEditDistance, expected: {term, distance, count} }`
 
 #### M8.4: C# Fixture Generator — WordSegmentation
 
 **Tasks:**
-- [ ] Generate `word-segmentation.json` with ~100 test cases:
+- [x] Generate `word-segmentation.json` with ~100 test cases:
 
 | Category | Count | Description |
 |---|---|---|
@@ -272,28 +272,28 @@ extended-tests/
 | `preserved_spaces` | 10 | Already-correct text |
 | `edge_cases` | ~10 | "", single char, apostrophes |
 
-- [ ] Fixture format: `{ id, category, input, maxEditDistance, expected: {segmentedString, correctedString, distanceSum, probabilityLogSum} }`
-- [ ] `probabilityLogSum` serialized as **string** via `((double)result.probabilityLogSum).ToString("R")` to preserve full precision
+- [x] Fixture format: `{ id, category, input, maxEditDistance, expected: {segmentedString, correctedString, distanceSum, probabilityLogSum} }`
+- [x] `probabilityLogSum` serialized as **string** via `((double)result.probabilityLogSum).ToString("R")` to preserve full precision
 
 #### M8.5: TypeScript Golden Tests
 
 **Tasks:**
-- [ ] `tests/helpers.ts`: singleton SymSpell setup (loads both dicts), fixture reader, verbosity mapper. Uses ESM `import.meta.url` for `__dirname`.
-- [ ] Import from `../../symspell-ts/src/index.js` (direct source, no npm dep)
-- [ ] `golden-lookup.test.ts`: load `lookup.json`, `it.each(cases)("$id", ...)`, exact match on term/distance/count/array order
-- [ ] `golden-compound.test.ts`: load `lookup-compound.json`, exact match on term/distance; count tolerance ±1
-- [ ] `golden-segmentation.test.ts`: load `word-segmentation.json`, exact match on strings and distanceSum; `toBeCloseTo(expected, 8)` for probabilityLogSum
-- [ ] All tests pass
+- [x] `tests/helpers.ts`: singleton SymSpell setup (loads both dicts), fixture reader, verbosity mapper. Uses ESM `import.meta.url` for `__dirname`.
+- [x] Import from `../../symspell-ts/src/index.js` (direct source, no npm dep)
+- [x] `golden-lookup.test.ts`: load `lookup.json`, `it.each(cases)("$id", ...)`, exact match on term/distance/count/array order
+- [x] `golden-compound.test.ts`: load `lookup-compound.json`, exact match on term/distance; count tolerance ±1
+- [x] `golden-segmentation.test.ts`: load `word-segmentation.json`, exact match on strings and distanceSum; `toBeCloseTo(expected, 8)` for probabilityLogSum
+- [x] All tests pass
 
 #### M8.6: generate-fixtures.sh + End-to-End
 
 **Tasks:**
-- [ ] `generate-fixtures.sh`: check for dotnet, install if missing, `cd generator && dotnet run -c Release`
-- [ ] Full round-trip: `./generate-fixtures.sh && npm test` passes
-- [ ] Commit fixtures to git so tests can run without dotnet
+- [x] `generate-fixtures.sh`: check for dotnet, install if missing, `cd generator && dotnet run -c Release`
+- [x] Full round-trip: `./generate-fixtures.sh && npm test` passes
+- [x] Commit fixtures to git so tests can run without dotnet
 
 **Acceptance Criteria:**
-- [ ] ~1,400 golden test cases across three APIs
-- [ ] All TS tests match C# golden output
-- [ ] `generate-fixtures.sh` is self-contained and idempotent
-- [ ] Code review clean
+- [x] ~1,400 golden test cases across three APIs
+- [x] All TS tests match C# golden output
+- [x] `generate-fixtures.sh` is self-contained and idempotent
+- [x] Code review clean
