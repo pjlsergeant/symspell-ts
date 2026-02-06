@@ -718,8 +718,8 @@ export class SymSpell {
         let topProbabilityLog = 0;
         let topResult = "";
 
-        if (part[0] === " " || part[0] === "\t" || part[0] === "\n" || part[0] === "\r") {
-          // Char.IsWhiteSpace equivalent for common whitespace
+        if (/\s/.test(part[0])) {
+          // Char.IsWhiteSpace equivalent — JS \s covers Unicode whitespace including NBSP
           // remove space for levenshtein calculation
           part = part.substring(1);
         } else {
@@ -825,9 +825,10 @@ export class SymSpell {
   // create a non-unique wordlist from sample text
   private parseWords(text: string): string[] {
     // C# regex: [''\w-[_]]+ — word chars minus underscore, plus apostrophes
-    // JS \w includes underscore, so we use a regex that matches alphanumerics + apostrophes
-    // but treats underscores as separators (matching C# character class subtraction behavior)
-    const matches = text.toLowerCase().match(/['\u2019a-zA-Z0-9\u00C0-\u024F\u1E00-\u1EFF]+/g);
+    // \p{L} matches any Unicode letter (Latin, Cyrillic, CJK, etc.)
+    // \p{N} matches any Unicode digit
+    // This excludes underscore (matching C# character class subtraction [\w-[_]])
+    const matches = text.toLowerCase().match(/['\u2019\p{L}\p{N}]+/gu);
     if (!matches) return [];
     return matches;
   }
