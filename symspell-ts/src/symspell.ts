@@ -697,6 +697,11 @@ export class SymSpell {
     // v6.7 normalize ligatures
     input = input.normalize("NFKC").replace(/\u002D/g, "");
 
+    // guard: empty input or no dictionary loaded
+    if (input.length === 0 || maxSegLen === 0) {
+      return { segmentedString: "", correctedString: "", distanceSum: 0, probabilityLogSum: 0 };
+    }
+
     const arraySize = Math.min(maxSegLen, input.length);
     const compositions: WordSegmentationResult[] = new Array(arraySize);
     let circularIndex = -1;

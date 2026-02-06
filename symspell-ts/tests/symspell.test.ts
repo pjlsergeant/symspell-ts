@@ -3,6 +3,10 @@ import { SymSpell } from "../src/symspell.js";
 import { Verbosity } from "../src/verbosity.js";
 import * as fs from "node:fs";
 import * as path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 // ---------- Unit tests faithfully ported from C# SymSpell.Test.cs ----------
 
@@ -223,6 +227,12 @@ describe("SymSpell - WordSegmentation", () => {
   it("should preserve existing spaces", () => {
     const result = symSpell.wordSegmentation("the quick brown fox");
     expect(result.correctedString).toBe("the quick brown fox");
+  });
+
+  it("should handle empty input", () => {
+    const result = symSpell.wordSegmentation("");
+    expect(result.correctedString).toBe("");
+    expect(result.distanceSum).toBe(0);
   });
 
   it("should handle single characters", () => {

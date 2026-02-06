@@ -40,7 +40,7 @@ Output: A standalone TypeScript package under `/workspace/symspell-ts/` with no 
 
 **Tasks:**
 - [ ] Create `/workspace/symspell-ts/` directory
-- [ ] Create `package.json` (name: `symspell-ts`, ESM + CJS dual output)
+- [ ] Create `package.json` (name: `symspell-ts`, ESM output)
 - [ ] Create `tsconfig.json` (strict mode, ES2020 target)
 - [ ] Set up build script (tsc)
 - [ ] Set up test runner (vitest)
