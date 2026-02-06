@@ -193,6 +193,12 @@ describe("SymSpell - LookupCompound", () => {
     expect(result.length).toBe(1);
     expect(result[0].term).toContain("biggest");
   });
+
+  it("should handle empty input", () => {
+    const result = symSpell.lookupCompound("");
+    expect(result.length).toBe(1);
+    expect(result[0].term).toBe("");
+  });
 });
 
 describe("SymSpell - WordSegmentation", () => {
