@@ -25,12 +25,12 @@ Output: A standalone TypeScript package under `/workspace/symspell-ts/` with no 
 - [x] Explore the C# SymSpell codebase — all source files read and understood
 - [x] Confirm with user: faithful TS port, emphasis on word segmentation
 - [x] Draft milestones in this file
-- [ ] Get user confirmation on the plan before proceeding
+- [x] Get user confirmation on the plan before proceeding
 
 **Acceptance Criteria:**
 - [x] Milestones below are filled in with real tasks
-- [ ] User has confirmed the plan
-- [ ] Code review clean
+- [x] User has confirmed the plan
+- [x] Code review clean
 
 ---
 
