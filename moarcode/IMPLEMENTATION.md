@@ -182,3 +182,118 @@ Output: A standalone TypeScript package under `/workspace/symspell-ts/` with no 
 - [ ] All tests pass
 - [ ] Public API is well-typed and documented
 - [ ] Code review clean
+
+---
+
+### M8: Extended Tests — C# Golden Output Cross-Validation
+
+**Goal:** Prove the TS port is faithful by generating golden output from the C# SymSpell, then verifying the TS port produces identical results on the same inputs — including randomized perturbations.
+
+**Directory:** `/workspace/extended-tests/`
+
+```
+extended-tests/
+  generator/                    # C# console app (net9.0)
+    FixtureGenerator.csproj
+    Program.cs
+  fixtures/                     # Generated JSON (committed after generation)
+    lookup.json
+    lookup-compound.json
+    word-segmentation.json
+  tests/                        # Vitest tests
+    helpers.ts                  # Shared: SymSpell setup, fixture loading
+    golden-lookup.test.ts
+    golden-compound.test.ts
+    golden-segmentation.test.ts
+  package.json
+  tsconfig.json
+  vitest.config.ts
+  generate-fixtures.sh          # Install dotnet if needed + run generator
+```
+
+#### M8.1: Environment + Scaffolding
+
+**Tasks:**
+- [ ] Install .NET 9.0 SDK via `dotnet-install.sh`
+- [ ] Verify the C# SymSpell solution builds (`dotnet build`)
+- [ ] Create `extended-tests/` directory structure
+- [ ] Create `generator/FixtureGenerator.csproj` — net9.0 console app with `<ProjectReference>` to `/workspace/SymSpell/SymSpell/SymSpell.csproj` and System.Text.Json
+- [ ] Create `extended-tests/package.json`, `tsconfig.json`, `vitest.config.ts`
+- [ ] `npm install` in extended-tests
+- [ ] Create `generate-fixtures.sh` wrapper script
+
+#### M8.2: C# Fixture Generator — Lookup
+
+**Tasks:**
+- [ ] `Program.cs`: load both dictionaries (capacity=83000, maxED=2, prefixLength=7)
+- [ ] Use seeded PRNG (seed=42) for all randomized perturbations
+- [ ] Generate `lookup.json` with ~1,200 test cases:
+
+| Category | Source | Count | Verbosity |
+|---|---|---|---|
+| `noisy_query` | noisy_query_en_1000.txt col 0 | ~999 | Closest |
+| `noisy_query_top` | first 200 of above | 200 | Top |
+| `single_delete` | 50 dict words len>=5, delete char at mid | 50 | Top |
+| `single_insert` | 30 dict words, insert 'x' at mid | 30 | Top |
+| `single_replace` | 30 dict words, replace char 0 with 'z' | 30 | Top |
+| `single_transpose` | 30 dict words len>=5, swap chars 1,2 | 30 | Top |
+| `exact_match` | 20 common words | 20 | Top |
+| `no_match` | 10 gibberish strings | 10 | Top |
+| `edge_cases` | "", "a", "z" etc. | ~5 | Top/All |
+
+- [ ] Fixture format per case: `{ id, category, input, verbosity, maxEditDistance, expectedResults: [{term, distance, count}] }`
+- [ ] Sort stability tiebreaker: if two results share (distance, count), sort by term before serializing
+
+#### M8.3: C# Fixture Generator — LookupCompound
+
+**Tasks:**
+- [ ] Generate `lookup-compound.json` with ~100 test cases:
+
+| Category | Count | Description |
+|---|---|---|
+| `merged_words` | 30 | Two-word bigrams, space stripped |
+| `split_word` | 20 | Single words, space inserted at mid |
+| `typo_phrase` | 30 | Multi-word phrases with single typo |
+| `known_cases` | 10 | Hand-picked from C# tests/demos |
+| `edge_cases` | ~5 | "", single word, unknown words |
+
+- [ ] Fixture format per case: `{ id, category, input, maxEditDistance, expected: {term, distance, count} }`
+
+#### M8.4: C# Fixture Generator — WordSegmentation
+
+**Tasks:**
+- [ ] Generate `word-segmentation.json` with ~100 test cases:
+
+| Category | Count | Description |
+|---|---|---|
+| `no_typos` | 30 | Multi-word phrases, spaces stripped |
+| `with_typos` | 20 | Space-stripped + single typo added |
+| `long_text` | 10 | 8+ word sentences concatenated |
+| `preserved_spaces` | 10 | Already-correct text |
+| `edge_cases` | ~10 | "", single char, apostrophes |
+
+- [ ] Fixture format: `{ id, category, input, maxEditDistance, expected: {segmentedString, correctedString, distanceSum, probabilityLogSum} }`
+- [ ] `probabilityLogSum` serialized as **string** via `((double)result.probabilityLogSum).ToString("R")` to preserve full precision
+
+#### M8.5: TypeScript Golden Tests
+
+**Tasks:**
+- [ ] `tests/helpers.ts`: singleton SymSpell setup (loads both dicts), fixture reader, verbosity mapper. Uses ESM `import.meta.url` for `__dirname`.
+- [ ] Import from `../../symspell-ts/src/index.js` (direct source, no npm dep)
+- [ ] `golden-lookup.test.ts`: load `lookup.json`, `it.each(cases)("$id", ...)`, exact match on term/distance/count/array order
+- [ ] `golden-compound.test.ts`: load `lookup-compound.json`, exact match on term/distance; count tolerance ±1
+- [ ] `golden-segmentation.test.ts`: load `word-segmentation.json`, exact match on strings and distanceSum; `toBeCloseTo(expected, 8)` for probabilityLogSum
+- [ ] All tests pass
+
+#### M8.6: generate-fixtures.sh + End-to-End
+
+**Tasks:**
+- [ ] `generate-fixtures.sh`: check for dotnet, install if missing, `cd generator && dotnet run -c Release`
+- [ ] Full round-trip: `./generate-fixtures.sh && npm test` passes
+- [ ] Commit fixtures to git so tests can run without dotnet
+
+**Acceptance Criteria:**
+- [ ] ~1,400 golden test cases across three APIs
+- [ ] All TS tests match C# golden output
+- [ ] `generate-fixtures.sh` is self-contained and idempotent
+- [ ] Code review clean

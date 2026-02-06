@@ -1,0 +1,950 @@
+[
+  {
+    "id": "no_typos_0001",
+    "category": "no_typos",
+    "input": "thequickbrownfox",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "the quick brown fox",
+      "correctedString": "the quick brown fox",
+      "distanceSum": 3,
+      "probabilityLogSum": "-14.56262742706613"
+    }
+  },
+  {
+    "id": "no_typos_0002",
+    "category": "no_typos",
+    "input": "jumpsoverthelazydog",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "jumps over the lazy dog",
+      "correctedString": "jumps over the lazy dog",
+      "distanceSum": 4,
+      "probabilityLogSum": "-19.9285405548445"
+    }
+  },
+  {
+    "id": "no_typos_0003",
+    "category": "no_typos",
+    "input": "inthebeginningwastheword",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "in the beginning wast he word",
+      "correctedString": "in the beginning wast he word",
+      "distanceSum": 5,
+      "probabilityLogSum": "-21.87694130133698"
+    }
+  },
+  {
+    "id": "no_typos_0004",
+    "category": "no_typos",
+    "input": "onceuponatime",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "once upon atime",
+      "correctedString": "once upon time",
+      "distanceSum": 3,
+      "probabilityLogSum": "-11.00816725173698"
+    }
+  },
+  {
+    "id": "no_typos_0005",
+    "category": "no_typos",
+    "input": "itwasadarkandstormynight",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "itwa sadarkand stormy night",
+      "correctedString": "iowa samarkand stormy night",
+      "distanceSum": 5,
+      "probabilityLogSum": "-21.18341066660955"
+    }
+  },
+  {
+    "id": "no_typos_0006",
+    "category": "no_typos",
+    "input": "tobeornottobe",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "tobeor not to be",
+      "correctedString": "tower not to be",
+      "distanceSum": 5,
+      "probabilityLogSum": "-11.84242201340963"
+    }
+  },
+  {
+    "id": "no_typos_0007",
+    "category": "no_typos",
+    "input": "allthatglittersisnotgold",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "all thatg litters is notg old",
+      "correctedString": "all that litters is not old",
+      "distanceSum": 7,
+      "probabilityLogSum": "-20.24582780250965"
+    }
+  },
+  {
+    "id": "no_typos_0008",
+    "category": "no_typos",
+    "input": "ajourneyofathousandmiles",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "ajourney of athousand miles",
+      "correctedString": "journey of thousand miles",
+      "distanceSum": 5,
+      "probabilityLogSum": "-15.3927276122246"
+    }
+  },
+  {
+    "id": "no_typos_0009",
+    "category": "no_typos",
+    "input": "theroadlesstraveledby",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "the road less traveled by",
+      "correctedString": "the road less travelled by",
+      "distanceSum": 5,
+      "probabilityLogSum": "-17.52089938321966"
+    }
+  },
+  {
+    "id": "no_typos_0010",
+    "category": "no_typos",
+    "input": "goodthingscometothosewhowait",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "good things comet othose who wait",
+      "correctedString": "good things comet those who wait",
+      "distanceSum": 6,
+      "probabilityLogSum": "-24.01464926468063"
+    }
+  },
+  {
+    "id": "no_typos_0011",
+    "category": "no_typos",
+    "input": "actionsspeaklouderthanwords",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "actions speak louder than words",
+      "correctedString": "actions speak louder than words",
+      "distanceSum": 4,
+      "probabilityLogSum": "-22.11669413761193"
+    }
+  },
+  {
+    "id": "no_typos_0012",
+    "category": "no_typos",
+    "input": "everycloudhasasilverlining",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "every cloudh as asilver lining",
+      "correctedString": "every cloudy as silver lining",
+      "distanceSum": 6,
+      "probabilityLogSum": "-20.71952864245392"
+    }
+  },
+  {
+    "id": "no_typos_0013",
+    "category": "no_typos",
+    "input": "thepenismightierthanthesword",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "the penis mightier than the sword",
+      "correctedString": "the penis mightier than the sword",
+      "distanceSum": 5,
+      "probabilityLogSum": "-23.296058235882"
+    }
+  },
+  {
+    "id": "no_typos_0014",
+    "category": "no_typos",
+    "input": "wheninromedoastheromansdo",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "when inrome do as the romans do",
+      "correctedString": "when income do as the romans do",
+      "distanceSum": 7,
+      "probabilityLogSum": "-23.06575948455037"
+    }
+  },
+  {
+    "id": "no_typos_0015",
+    "category": "no_typos",
+    "input": "apictureisworthathousandwords",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "apictureis worth athousand words",
+      "correctedString": "pictures worth thousand words",
+      "distanceSum": 6,
+      "probabilityLogSum": "-16.82292046981172"
+    }
+  },
+  {
+    "id": "no_typos_0016",
+    "category": "no_typos",
+    "input": "betterlatethannever",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "better late than never",
+      "correctedString": "better late than never",
+      "distanceSum": 3,
+      "probabilityLogSum": "-15.15384858158059"
+    }
+  },
+  {
+    "id": "no_typos_0017",
+    "category": "no_typos",
+    "input": "birdsofafeatherflocktogether",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "birds of afeatherf lock together",
+      "correctedString": "birds of feather lock together",
+      "distanceSum": 6,
+      "probabilityLogSum": "-20.79641389405707"
+    }
+  },
+  {
+    "id": "no_typos_0018",
+    "category": "no_typos",
+    "input": "anappleadaykeepsthedoctoraway",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "an apple aday keeps the doctoraw ay",
+      "correctedString": "an apple day keeps the doctoral a",
+      "distanceSum": 9,
+      "probabilityLogSum": "-24.42859763270453"
+    }
+  },
+  {
+    "id": "no_typos_0019",
+    "category": "no_typos",
+    "input": "fortunefavorsthebold",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "fortune favor sthe bold",
+      "correctedString": "fortune favor the bold",
+      "distanceSum": 4,
+      "probabilityLogSum": "-16.6672240769288"
+    }
+  },
+  {
+    "id": "no_typos_0020",
+    "category": "no_typos",
+    "input": "knowledgeispower",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "knowledge is power",
+      "correctedString": "knowledge is power",
+      "distanceSum": 2,
+      "probabilityLogSum": "-10.05114250551731"
+    }
+  },
+  {
+    "id": "no_typos_0021",
+    "category": "no_typos",
+    "input": "timeflieswhenyouarehavingfun",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "timef lies when you are having fun",
+      "correctedString": "time lies when you are having fun",
+      "distanceSum": 7,
+      "probabilityLogSum": "-24.16458770289492"
+    }
+  },
+  {
+    "id": "no_typos_0022",
+    "category": "no_typos",
+    "input": "practicemakesperfect",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "practice makes perfect",
+      "correctedString": "practice makes perfect",
+      "distanceSum": 2,
+      "probabilityLogSum": "-12.3844938884918"
+    }
+  },
+  {
+    "id": "no_typos_0023",
+    "category": "no_typos",
+    "input": "wherethereisawillthereisaway",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "where there is awill there is away",
+      "correctedString": "where there is will there is away",
+      "distanceSum": 7,
+      "probabilityLogSum": "-21.29621730864003"
+    }
+  },
+  {
+    "id": "no_typos_0024",
+    "category": "no_typos",
+    "input": "theearlybirdcatchestheworm",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "the early bird catches the worm",
+      "correctedString": "the early bird catches the worm",
+      "distanceSum": 5,
+      "probabilityLogSum": "-22.68688461602354"
+    }
+  },
+  {
+    "id": "no_typos_0025",
+    "category": "no_typos",
+    "input": "honestyisthebestpolicy",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "honesty is the best policy",
+      "correctedString": "honesty is the best policy",
+      "distanceSum": 4,
+      "probabilityLogSum": "-16.37390623958608"
+    }
+  },
+  {
+    "id": "no_typos_0026",
+    "category": "no_typos",
+    "input": "lookbeforeyouleap",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "look before you leap",
+      "correctedString": "look before you leap",
+      "distanceSum": 3,
+      "probabilityLogSum": "-15.20638872947458"
+    }
+  },
+  {
+    "id": "no_typos_0027",
+    "category": "no_typos",
+    "input": "thegrassisalwaysgreener",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "the grassis always greener",
+      "correctedString": "the grasses always greener",
+      "distanceSum": 4,
+      "probabilityLogSum": "-17.55707105765397"
+    }
+  },
+  {
+    "id": "no_typos_0028",
+    "category": "no_typos",
+    "input": "twoheadsarebetterthanone",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "two heads are better than one",
+      "correctedString": "two heads are better than one",
+      "distanceSum": 5,
+      "probabilityLogSum": "-20.88086116444171"
+    }
+  },
+  {
+    "id": "no_typos_0029",
+    "category": "no_typos",
+    "input": "youcannotjudgeabook",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "you cannot judge abook",
+      "correctedString": "you cannot judge book",
+      "distanceSum": 4,
+      "probabilityLogSum": "-17.60825131335581"
+    }
+  },
+  {
+    "id": "no_typos_0030",
+    "category": "no_typos",
+    "input": "everyrosehasathorn",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "every rose hasathorn",
+      "correctedString": "every rose hawthorn",
+      "distanceSum": 4,
+      "probabilityLogSum": "-14.02882948312324"
+    }
+  },
+  {
+    "id": "with_typos_0031",
+    "category": "with_typos",
+    "input": "tveworldisbeautiful",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "tve worldis beautiful",
+      "correctedString": "the worlds beautiful",
+      "distanceSum": 4,
+      "probabilityLogSum": "-10.87562702910821"
+    }
+  },
+  {
+    "id": "with_typos_0032",
+    "category": "with_typos",
+    "input": "ilovepiogramming",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "ilove piogramming",
+      "correctedString": "love programming",
+      "distanceSum": 3,
+      "probabilityLogSum": "-8.01362539974946"
+    }
+  },
+  {
+    "id": "with_typos_0033",
+    "category": "with_typos",
+    "input": "shewenttoscpool",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "she went to scpool",
+      "correctedString": "she went to school",
+      "distanceSum": 4,
+      "probabilityLogSum": "-13.05950413761809"
+    }
+  },
+  {
+    "id": "with_typos_0034",
+    "category": "with_typos",
+    "input": "thecatissleeping",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "thecatis sleeping",
+      "correctedString": "thematic sleeping",
+      "distanceSum": 3,
+      "probabilityLogSum": "-10.56798479976735"
+    }
+  },
+  {
+    "id": "with_typos_0035",
+    "category": "with_typos",
+    "input": "weneedmorstime",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "we need mors time",
+      "correctedString": "we need mors time",
+      "distanceSum": 3,
+      "probabilityLogSum": "-16.35867577123933"
+    }
+  },
+  {
+    "id": "with_typos_0036",
+    "category": "with_typos",
+    "input": "theyplayedintheoark",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "they played in theoark",
+      "correctedString": "they played in theory",
+      "distanceSum": 5,
+      "probabilityLogSum": "-13.92375362843857"
+    }
+  },
+  {
+    "id": "with_typos_0037",
+    "category": "with_typos",
+    "input": "hewasxunningfast",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "he was xunning fast",
+      "correctedString": "he was running fast",
+      "distanceSum": 4,
+      "probabilityLogSum": "-14.11026215190285"
+    }
+  },
+  {
+    "id": "with_typos_0038",
+    "category": "with_typos",
+    "input": "imwasasunnyday",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "imwas asunny day",
+      "correctedString": "was sunny day",
+      "distanceSum": 5,
+      "probabilityLogSum": "-11.23361966385801"
+    }
+  },
+  {
+    "id": "with_typos_0039",
+    "category": "with_typos",
+    "input": "themusicxasloud",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "the musicxas loud",
+      "correctedString": "the musical loud",
+      "distanceSum": 4,
+      "probabilityLogSum": "-11.06727039053219"
+    }
+  },
+  {
+    "id": "with_typos_0040",
+    "category": "with_typos",
+    "input": "wehadagreattimk",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "wehada great timk",
+      "correctedString": "nevada great time",
+      "distanceSum": 5,
+      "probabilityLogSum": "-11.21336222784274"
+    }
+  },
+  {
+    "id": "with_typos_0041",
+    "category": "with_typos",
+    "input": "therivewflowssouth",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "ther ivew flows south",
+      "correctedString": "the view flows south",
+      "distanceSum": 5,
+      "probabilityLogSum": "-13.48771066688034"
+    }
+  },
+  {
+    "id": "with_typos_0042",
+    "category": "with_typos",
+    "input": "shereadsevarynight",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "she read sevary night",
+      "correctedString": "she read every night",
+      "distanceSum": 5,
+      "probabilityLogSum": "-14.61109239401454"
+    }
+  },
+  {
+    "id": "with_typos_0043",
+    "category": "with_typos",
+    "input": "theskytuwneddark",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "the sky tuwned dark",
+      "correctedString": "the sky turned dark",
+      "distanceSum": 4,
+      "probabilityLogSum": "-15.00362149769095"
+    }
+  },
+  {
+    "id": "with_typos_0044",
+    "category": "with_typos",
+    "input": "weclimbedthemountaxn",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "we climbed the mountaxn",
+      "correctedString": "we climbed the mountain",
+      "distanceSum": 4,
+      "probabilityLogSum": "-14.51404775055361"
+    }
+  },
+  {
+    "id": "with_typos_0045",
+    "category": "with_typos",
+    "input": "theflohersareblooming",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "the flohers are blooming",
+      "correctedString": "the flowers are blooming",
+      "distanceSum": 4,
+      "probabilityLogSum": "-14.42113487213997"
+    }
+  },
+  {
+    "id": "with_typos_0046",
+    "category": "with_typos",
+    "input": "thechildrenwtrehappy",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "the childrenw tre happy",
+      "correctedString": "the children the happy",
+      "distanceSum": 5,
+      "probabilityLogSum": "-11.19658718011628"
+    }
+  },
+  {
+    "id": "with_typos_0047",
+    "category": "with_typos",
+    "input": "howrotealetter",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "how rote aletter",
+      "correctedString": "how rote letter",
+      "distanceSum": 3,
+      "probabilityLogSum": "-13.82453488583548"
+    }
+  },
+  {
+    "id": "with_typos_0048",
+    "category": "with_typos",
+    "input": "thestarsarhbright",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "the stars arh bright",
+      "correctedString": "the stars are bright",
+      "distanceSum": 4,
+      "probabilityLogSum": "-13.24450045345157"
+    }
+  },
+  {
+    "id": "with_typos_0049",
+    "category": "with_typos",
+    "input": "thetrainwaslcte",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "the train waslcte",
+      "correctedString": "the train waste",
+      "distanceSum": 4,
+      "probabilityLogSum": "-10.55137920549163"
+    }
+  },
+  {
+    "id": "with_typos_0050",
+    "category": "with_typos",
+    "input": "wearrivedontimx",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "we arrived on timx",
+      "correctedString": "we arrived on time",
+      "distanceSum": 4,
+      "probabilityLogSum": "-13.18928020003976"
+    }
+  },
+  {
+    "id": "long_text_0051",
+    "category": "long_text",
+    "input": "itwasthebestoftimesitwastheworstoftimes",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "itwa sthe best of times it wasthe worst of times",
+      "correctedString": "iowa the best of times it waste worst of times",
+      "distanceSum": 12,
+      "probabilityLogSum": "-32.52322533475499"
+    }
+  },
+  {
+    "id": "long_text_0052",
+    "category": "long_text",
+    "input": "inthebeginninggodcreatedtheheavensandtheearth",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "in the beginning god created the heavens and the earth",
+      "correctedString": "in the beginning god created the heavens and the earth",
+      "distanceSum": 9,
+      "probabilityLogSum": "-31.18307994716982"
+    }
+  },
+  {
+    "id": "long_text_0053",
+    "category": "long_text",
+    "input": "tobeornottobethatisthequestion",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "to beorn ottobet hatis the question",
+      "correctedString": "to born october hats the question",
+      "distanceSum": 9,
+      "probabilityLogSum": "-20.50865831093928"
+    }
+  },
+  {
+    "id": "long_text_0054",
+    "category": "long_text",
+    "input": "allanimalsareequalbutsomeanimalsaremoreequal",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "all animals are equal but some animals are more equal",
+      "correctedString": "all animals are equal but some animals are more equal",
+      "distanceSum": 9,
+      "probabilityLogSum": "-34.50111188399865"
+    }
+  },
+  {
+    "id": "long_text_0055",
+    "category": "long_text",
+    "input": "itisatruthuniversallyacknowledgedthatasingleman",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "itis atruth universally acknowledged that asinglem an",
+      "correctedString": "its truth universally acknowledged that single an",
+      "distanceSum": 10,
+      "probabilityLogSum": "-28.00823139466134"
+    }
+  },
+  {
+    "id": "long_text_0056",
+    "category": "long_text",
+    "input": "thequickbrownfoxjumpsoverthelazysleepingdogtoday",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "the quick brown fox jumps over the lazy sleeping dog today",
+      "correctedString": "the quick brown fox jumps over the lazy sleeping dog today",
+      "distanceSum": 10,
+      "probabilityLogSum": "-43.06027177558576"
+    }
+  },
+  {
+    "id": "long_text_0057",
+    "category": "long_text",
+    "input": "weholdthesetruthstobeselfevidentthatallmen",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "wehold these truths tobeself evident that allmen",
+      "correctedString": "behold these truths oneself evident that allen",
+      "distanceSum": 10,
+      "probabilityLogSum": "-32.56620205724656"
+    }
+  },
+  {
+    "id": "long_text_0058",
+    "category": "long_text",
+    "input": "fourscoreandsevenyearsagoourfathersbroughtforth",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "fourscore ands even yearsa go our fathers brought forth",
+      "correctedString": "fourscore and even years go our fathers brought forth",
+      "distanceSum": 10,
+      "probabilityLogSum": "-37.2969981464179"
+    }
+  },
+  {
+    "id": "long_text_0059",
+    "category": "long_text",
+    "input": "ihaveadreamthatonedaythisnationwillrise",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "ihave adream that one day this nation will rise",
+      "correctedString": "have dream that one day this nation will rise",
+      "distanceSum": 10,
+      "probabilityLogSum": "-30.43899028256691"
+    }
+  },
+  {
+    "id": "long_text_0060",
+    "category": "long_text",
+    "input": "asknotwhatyourcountrycandoforyouaskwhat",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "ask not what your country cand of or you ask what",
+      "correctedString": "ask not what your country and of or you ask what",
+      "distanceSum": 11,
+      "probabilityLogSum": "-32.11068319629489"
+    }
+  },
+  {
+    "id": "preserved_spaces_0061",
+    "category": "preserved_spaces",
+    "input": "the quick brown fox",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "the quick brown fox",
+      "correctedString": "the quick brown fox",
+      "distanceSum": 0,
+      "probabilityLogSum": "-14.56262742706613"
+    }
+  },
+  {
+    "id": "preserved_spaces_0062",
+    "category": "preserved_spaces",
+    "input": "hello world",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "hello world",
+      "correctedString": "hello world",
+      "distanceSum": 0,
+      "probabilityLogSum": "-7.86796012783083"
+    }
+  },
+  {
+    "id": "preserved_spaces_0063",
+    "category": "preserved_spaces",
+    "input": "good morning",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "good morning",
+      "correctedString": "good morning",
+      "distanceSum": 0,
+      "probabilityLogSum": "-7.73023135495423"
+    }
+  },
+  {
+    "id": "preserved_spaces_0064",
+    "category": "preserved_spaces",
+    "input": "thank you very much",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "thank you very much",
+      "correctedString": "thank you very much",
+      "distanceSum": 0,
+      "probabilityLogSum": "-13.85587150251786"
+    }
+  },
+  {
+    "id": "preserved_spaces_0065",
+    "category": "preserved_spaces",
+    "input": "how are you",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "how are you",
+      "correctedString": "how are you",
+      "distanceSum": 0,
+      "probabilityLogSum": "-8.41915199814959"
+    }
+  },
+  {
+    "id": "preserved_spaces_0066",
+    "category": "preserved_spaces",
+    "input": "nice to meet you",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "nice to meet you",
+      "correctedString": "nice to meet you",
+      "distanceSum": 0,
+      "probabilityLogSum": "-12.67095995976804"
+    }
+  },
+  {
+    "id": "preserved_spaces_0067",
+    "category": "preserved_spaces",
+    "input": "have a great day",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "have a great day",
+      "correctedString": "have a great day",
+      "distanceSum": 0,
+      "probabilityLogSum": "-11.76147095196399"
+    }
+  },
+  {
+    "id": "preserved_spaces_0068",
+    "category": "preserved_spaces",
+    "input": "see you later",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "see you later",
+      "correctedString": "see you later",
+      "distanceSum": 0,
+      "probabilityLogSum": "-9.79338553599368"
+    }
+  },
+  {
+    "id": "preserved_spaces_0069",
+    "category": "preserved_spaces",
+    "input": "best of luck",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "best of luck",
+      "correctedString": "best of luck",
+      "distanceSum": 0,
+      "probabilityLogSum": "-10.11907944766997"
+    }
+  },
+  {
+    "id": "preserved_spaces_0070",
+    "category": "preserved_spaces",
+    "input": "happy new year",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "happy new year",
+      "correctedString": "happy new year",
+      "distanceSum": 0,
+      "probabilityLogSum": "-10.3845234388831"
+    }
+  },
+  {
+    "id": "edge_cases_0071",
+    "category": "edge_cases",
+    "input": "a",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "a",
+      "correctedString": "a",
+      "distanceSum": 0,
+      "probabilityLogSum": "-2.05254296585583"
+    }
+  },
+  {
+    "id": "edge_cases_0072",
+    "category": "edge_cases",
+    "input": "z",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "z",
+      "correctedString": "a",
+      "distanceSum": 1,
+      "probabilityLogSum": "-2.05254296585583"
+    }
+  },
+  {
+    "id": "edge_cases_0073",
+    "category": "edge_cases",
+    "input": "i",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "i",
+      "correctedString": "i",
+      "distanceSum": 0,
+      "probabilityLogSum": "-2.52125737237353"
+    }
+  },
+  {
+    "id": "edge_cases_0074",
+    "category": "edge_cases",
+    "input": "hello",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "hello",
+      "correctedString": "hello",
+      "distanceSum": 0,
+      "probabilityLogSum": "-4.49269277309163"
+    }
+  },
+  {
+    "id": "edge_cases_0075",
+    "category": "edge_cases",
+    "input": "it\u0027s",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "it\u0027s",
+      "correctedString": "it\u0027s",
+      "distanceSum": 0,
+      "probabilityLogSum": "-6.53356374158034"
+    }
+  },
+  {
+    "id": "edge_cases_0076",
+    "category": "edge_cases",
+    "input": "it\u2019s",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "it\u2019s",
+      "correctedString": "its",
+      "distanceSum": 1,
+      "probabilityLogSum": "-3.29000670520939"
+    }
+  },
+  {
+    "id": "edge_cases_0077",
+    "category": "edge_cases",
+    "input": "don\u0027t",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "don\u0027t",
+      "correctedString": "don\u0027t",
+      "distanceSum": 0,
+      "probabilityLogSum": "-6.53356374158034"
+    }
+  },
+  {
+    "id": "edge_cases_0078",
+    "category": "edge_cases",
+    "input": "abc",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "ab c",
+      "correctedString": "a a",
+      "distanceSum": 3,
+      "probabilityLogSum": "-4.10508593171166"
+    }
+  },
+  {
+    "id": "edge_cases_0079",
+    "category": "edge_cases",
+    "input": "x",
+    "maxEditDistance": 2,
+    "expected": {
+      "segmentedString": "x",
+      "correctedString": "a",
+      "distanceSum": 1,
+      "probabilityLogSum": "-2.05254296585583"
+    }
+  }
+]

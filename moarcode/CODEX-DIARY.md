@@ -106,3 +106,44 @@ Findings:
 
 Risks/Test Gaps:
 - Tests still depend on the sibling `../../SymSpell/SymSpell/*` dictionary files; running tests from a standalone clone of `symspell-ts` will fail unless those files are present.
+
+---
+
+## 2026-02-06 21:10:12 UTC
+
+Summary: Reviewed current TypeScript implementation for constructor validation and plan alignment. Found one input-validation gap and one plan bookkeeping deviation.
+
+Findings:
+- `compactLevel` accepts negative values in the TS constructor, which produces an invalid `compactMask` because JS bit-shifts with negative counts wrap modulo 32. In C#, this parameter is a `byte` and cannot be negative. Add a lower-bound check (`compactLevel >= 0`) or clamp to `0` to avoid undefined behavior. `symspell-ts/src/symspell.ts` (constructor).
+- `IMPLEMENTATION.md` still shows M1–M7 tasks unchecked despite the implementation and tests being present; the plan is now out of sync with actual progress. `moarcode/IMPLEMENTATION.md`.
+
+Risks/Test Gaps:
+- No tests exercise invalid constructor parameters (e.g., negative `compactLevel`), so this bad-input path is currently unguarded.
+
+---
+
+## 2026-02-06 21:13:56 UTC
+
+Summary: Reviewed current TypeScript implementation for correctness and plan adherence. Found a constructor validation gap and a dictionary-loading bounds check risk.
+
+Findings:
+- `compactLevel` accepts negative values in `SymSpell` constructor, leading to invalid bit shifts and unpredictable `compactMask` values. In C#, this parameter is a `byte` (non-negative). Add a lower-bound check (`compactLevel >= 0`) or clamp to `0` to avoid undefined behavior. `symspell-ts/src/symspell.ts` (constructor).
+- `loadDictionary` and `loadBigramDictionary` only check `lineParts.length >= 2/3` but do not validate that `termIndex`/`countIndex` (and `termIndex + 1` for bigrams) are within bounds. Passing indices outside the line parts will yield `undefined` keys and can throw when `createDictionaryEntry` reads `key.length`. Add explicit index bounds checks or throw a clear error. `symspell-ts/src/symspell.ts` (loadDictionary/loadBigramDictionary).
+- Plan deviation: `moarcode/IMPLEMENTATION.md` still shows M1–M7 tasks unchecked even though the implementation and tests exist, leaving the plan out of sync with actual progress.
+
+Risks/Test Gaps:
+- No tests cover invalid constructor parameters (e.g., negative `compactLevel`) or invalid dictionary index arguments, so these failure modes are currently unguarded and untested.
+
+---
+
+## 2026-02-06 21:17:53 UTC
+
+Summary: Reviewed current implementation for correctness and plan alignment. Found two input-validation bugs and a lingering documentation/plan mismatch.
+
+Findings:
+- `compactLevel` still accepts negative values in `SymSpell` constructor, which yields an invalid `compactMask` because JS bit shifts with negative counts wrap modulo 32. In C#, `compactLevel` is a `byte` (non-negative). Add a lower-bound check (`compactLevel >= 0`) or clamp to `0`. `symspell-ts/src/symspell.ts` (constructor).
+- `loadDictionary`/`loadBigramDictionary` do not validate `termIndex`/`countIndex` bounds (or `termIndex + 1` for bigrams). If indices are out of range, `key` becomes `undefined` and `createDictionaryEntry` will throw when reading `key.length`. Add explicit index checks or throw a clear error. `symspell-ts/src/symspell.ts` (loadDictionary/loadBigramDictionary).
+- Plan deviation: `IMPLEMENTATION.md` still shows M1–M7 tasks unchecked despite implementation/tests being present. This leaves the plan out of sync with actual progress. `moarcode/IMPLEMENTATION.md`.
+
+Risks/Test Gaps:
+- No tests cover negative constructor inputs or invalid dictionary index arguments, so these error paths are untested.

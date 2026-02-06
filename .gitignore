@@ -2,3 +2,7 @@ moarcode/
 SymSpell/
 symspell-ts/node_modules/
 symspell-ts/dist/
+extended-tests/node_modules/
+extended-tests/generator/bin/
+extended-tests/generator/obj/
+node_modules/

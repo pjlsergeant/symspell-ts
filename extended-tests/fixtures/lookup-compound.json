@@ -1,0 +1,1047 @@
+[
+  {
+    "id": "merged_words_0001",
+    "category": "merged_words",
+    "input": "wasentitled",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "was entitled",
+      "distance": 1,
+      "count": 1483428680
+    }
+  },
+  {
+    "id": "merged_words_0002",
+    "category": "merged_words",
+    "input": "regularseason",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "regular season",
+      "distance": 1,
+      "count": 76445686
+    }
+  },
+  {
+    "id": "merged_words_0003",
+    "category": "merged_words",
+    "input": "formfrom",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "form from",
+      "distance": 1,
+      "count": 2275595358
+    }
+  },
+  {
+    "id": "merged_words_0004",
+    "category": "merged_words",
+    "input": "unsuitablefor",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "unsuitable for",
+      "distance": 1,
+      "count": 5933321711
+    }
+  },
+  {
+    "id": "merged_words_0005",
+    "category": "merged_words",
+    "input": "presentationto",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "presentation to",
+      "distance": 1,
+      "count": 54801344
+    }
+  },
+  {
+    "id": "merged_words_0006",
+    "category": "merged_words",
+    "input": "andtenants",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "and tenants",
+      "distance": 1,
+      "count": 12997637968
+    }
+  },
+  {
+    "id": "merged_words_0007",
+    "category": "merged_words",
+    "input": "atransit",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "a transit",
+      "distance": 1,
+      "count": 25331547
+    }
+  },
+  {
+    "id": "merged_words_0008",
+    "category": "merged_words",
+    "input": "howlittle",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "how little",
+      "distance": 1,
+      "count": 34501440
+    }
+  },
+  {
+    "id": "merged_words_0009",
+    "category": "merged_words",
+    "input": "pleaseremember",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "please remember",
+      "distance": 1,
+      "count": 380046350
+    }
+  },
+  {
+    "id": "merged_words_0010",
+    "category": "merged_words",
+    "input": "asensational",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "a sensational",
+      "distance": 1,
+      "count": 8409216
+    }
+  },
+  {
+    "id": "merged_words_0011",
+    "category": "merged_words",
+    "input": "netamount",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "net amount",
+      "distance": 1,
+      "count": 6634176
+    }
+  },
+  {
+    "id": "merged_words_0012",
+    "category": "merged_words",
+    "input": "dissolvedoxygen",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "dissolved oxygen",
+      "distance": 1,
+      "count": 22166464
+    }
+  },
+  {
+    "id": "merged_words_0013",
+    "category": "merged_words",
+    "input": "scorefor",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "score for",
+      "distance": 1,
+      "count": 57098112
+    }
+  },
+  {
+    "id": "merged_words_0014",
+    "category": "merged_words",
+    "input": "handsfree",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "hands free",
+      "distance": 1,
+      "count": 1014107318
+    }
+  },
+  {
+    "id": "merged_words_0015",
+    "category": "merged_words",
+    "input": "inlabour",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "in labour",
+      "distance": 1,
+      "count": 21288091
+    }
+  },
+  {
+    "id": "merged_words_0016",
+    "category": "merged_words",
+    "input": "forgovernment",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "for government",
+      "distance": 1,
+      "count": 5933321711
+    }
+  },
+  {
+    "id": "merged_words_0017",
+    "category": "merged_words",
+    "input": "cycleand",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "cycle and",
+      "distance": 1,
+      "count": 46774784
+    }
+  },
+  {
+    "id": "merged_words_0018",
+    "category": "merged_words",
+    "input": "visionin",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "vision in",
+      "distance": 1,
+      "count": 19587072
+    }
+  },
+  {
+    "id": "merged_words_0019",
+    "category": "merged_words",
+    "input": "clarifiedthe",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "clarified the",
+      "distance": 1,
+      "count": 23135851164
+    }
+  },
+  {
+    "id": "merged_words_0020",
+    "category": "merged_words",
+    "input": "toshareholders",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "to shareholders",
+      "distance": 1,
+      "count": 34838976
+    }
+  },
+  {
+    "id": "merged_words_0021",
+    "category": "merged_words",
+    "input": "narrativethat",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "narrative that",
+      "distance": 1,
+      "count": 3400031105
+    }
+  },
+  {
+    "id": "merged_words_0022",
+    "category": "merged_words",
+    "input": "providedocumentation",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "provide documentation",
+      "distance": 1,
+      "count": 181040996
+    }
+  },
+  {
+    "id": "merged_words_0023",
+    "category": "merged_words",
+    "input": "negotiatea",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "negotiate a",
+      "distance": 1,
+      "count": 33587520
+    }
+  },
+  {
+    "id": "merged_words_0024",
+    "category": "merged_words",
+    "input": "ourfacility",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "our facility",
+      "distance": 1,
+      "count": 998757984
+    }
+  },
+  {
+    "id": "merged_words_0025",
+    "category": "merged_words",
+    "input": "mosttechnologically",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "most technologically",
+      "distance": 1,
+      "count": 416210413
+    }
+  },
+  {
+    "id": "merged_words_0026",
+    "category": "merged_words",
+    "input": "wasbroadcast",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "was broadcast",
+      "distance": 1,
+      "count": 1483428680
+    }
+  },
+  {
+    "id": "merged_words_0027",
+    "category": "merged_words",
+    "input": "artistssuch",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "artists such",
+      "distance": 1,
+      "count": 380725894
+    }
+  },
+  {
+    "id": "merged_words_0028",
+    "category": "merged_words",
+    "input": "nudethongs",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "nude thongs",
+      "distance": 1,
+      "count": 96733795
+    }
+  },
+  {
+    "id": "merged_words_0029",
+    "category": "merged_words",
+    "input": "forprivacy",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "for privacy",
+      "distance": 1,
+      "count": 5933321711
+    }
+  },
+  {
+    "id": "merged_words_0030",
+    "category": "merged_words",
+    "input": "effortshave",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "efforts have",
+      "distance": 1,
+      "count": 1564202752
+    }
+  },
+  {
+    "id": "split_word_0031",
+    "category": "split_word",
+    "input": "juxta poses",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "juxtaposes",
+      "distance": 1,
+      "count": 50671
+    }
+  },
+  {
+    "id": "split_word_0032",
+    "category": "split_word",
+    "input": "cec elia",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "cecelia",
+      "distance": 1,
+      "count": 239341
+    }
+  },
+  {
+    "id": "split_word_0033",
+    "category": "split_word",
+    "input": "baron etage",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "baronetage",
+      "distance": 1,
+      "count": 62862
+    }
+  },
+  {
+    "id": "split_word_0034",
+    "category": "split_word",
+    "input": "rock eteer",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "rocketeer",
+      "distance": 1,
+      "count": 74839
+    }
+  },
+  {
+    "id": "split_word_0035",
+    "category": "split_word",
+    "input": "spro uted",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "sprouted",
+      "distance": 1,
+      "count": 221579
+    }
+  },
+  {
+    "id": "split_word_0036",
+    "category": "split_word",
+    "input": "imper illed",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "imperilled",
+      "distance": 1,
+      "count": 19443
+    }
+  },
+  {
+    "id": "split_word_0037",
+    "category": "split_word",
+    "input": "rive rboat",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "riverboat",
+      "distance": 1,
+      "count": 481694
+    }
+  },
+  {
+    "id": "split_word_0038",
+    "category": "split_word",
+    "input": "justi fiable",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "justifiable",
+      "distance": 1,
+      "count": 579334
+    }
+  },
+  {
+    "id": "split_word_0039",
+    "category": "split_word",
+    "input": "earm arked",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "earmarked",
+      "distance": 1,
+      "count": 712693
+    }
+  },
+  {
+    "id": "split_word_0040",
+    "category": "split_word",
+    "input": "angio plasty",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "angioplasty",
+      "distance": 1,
+      "count": 574091
+    }
+  },
+  {
+    "id": "split_word_0041",
+    "category": "split_word",
+    "input": "work outs",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "work outs",
+      "distance": 0,
+      "count": 1845
+    }
+  },
+  {
+    "id": "split_word_0042",
+    "category": "split_word",
+    "input": "nud ges",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "nudges",
+      "distance": 1,
+      "count": 81218
+    }
+  },
+  {
+    "id": "split_word_0043",
+    "category": "split_word",
+    "input": "gel led",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "gel led",
+      "distance": 0,
+      "count": 474
+    }
+  },
+  {
+    "id": "split_word_0044",
+    "category": "split_word",
+    "input": "waf fler",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "waffler",
+      "distance": 1,
+      "count": 35964
+    }
+  },
+  {
+    "id": "split_word_0045",
+    "category": "split_word",
+    "input": "luxur iantly",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "luxuriantly",
+      "distance": 1,
+      "count": 15703
+    }
+  },
+  {
+    "id": "split_word_0046",
+    "category": "split_word",
+    "input": "axi ally",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "axially",
+      "distance": 1,
+      "count": 146396
+    }
+  },
+  {
+    "id": "split_word_0047",
+    "category": "split_word",
+    "input": "dua lity",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "duality",
+      "distance": 1,
+      "count": 1202153
+    }
+  },
+  {
+    "id": "split_word_0048",
+    "category": "split_word",
+    "input": "profic iencies",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "proficiencies",
+      "distance": 1,
+      "count": 117603
+    }
+  },
+  {
+    "id": "split_word_0049",
+    "category": "split_word",
+    "input": "min ded",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "minded",
+      "distance": 1,
+      "count": 4968607
+    }
+  },
+  {
+    "id": "split_word_0050",
+    "category": "split_word",
+    "input": "foa med",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "foamed",
+      "distance": 1,
+      "count": 117242
+    }
+  },
+  {
+    "id": "typo_phrase_0051",
+    "category": "typo_phrase",
+    "input": "thu quick brown fox",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "thu quick brown fox",
+      "distance": 0,
+      "count": 0
+    }
+  },
+  {
+    "id": "typo_phrase_0052",
+    "category": "typo_phrase",
+    "input": "in thz beginning was",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "in the beginning was",
+      "distance": 1,
+      "count": 13
+    }
+  },
+  {
+    "id": "typo_phrase_0053",
+    "category": "typo_phrase",
+    "input": "okce upon a time",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "once upon a time",
+      "distance": 1,
+      "count": 0
+    }
+  },
+  {
+    "id": "typo_phrase_0054",
+    "category": "typo_phrase",
+    "input": "it wts the best",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "it was the best",
+      "distance": 1,
+      "count": 33
+    }
+  },
+  {
+    "id": "typo_phrase_0055",
+    "category": "typo_phrase",
+    "input": "to be xr not",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "to be or not",
+      "distance": 1,
+      "count": 184
+    }
+  },
+  {
+    "id": "typo_phrase_0056",
+    "category": "typo_phrase",
+    "input": "zll that glitters is",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "all that glitters is",
+      "distance": 1,
+      "count": 0
+    }
+  },
+  {
+    "id": "typo_phrase_0057",
+    "category": "typo_phrase",
+    "input": "a pennx for your",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "a penn for your",
+      "distance": 1,
+      "count": 0
+    }
+  },
+  {
+    "id": "typo_phrase_0058",
+    "category": "typo_phrase",
+    "input": "thp road less traveled",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "the road less travelled",
+      "distance": 2,
+      "count": 0
+    }
+  },
+  {
+    "id": "typo_phrase_0059",
+    "category": "typo_phrase",
+    "input": "good morning to yoz",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "good morning to you",
+      "distance": 1,
+      "count": 0
+    }
+  },
+  {
+    "id": "typo_phrase_0060",
+    "category": "typo_phrase",
+    "input": "how ary you doing",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "how are you doing",
+      "distance": 1,
+      "count": 0
+    }
+  },
+  {
+    "id": "typo_phrase_0061",
+    "category": "typo_phrase",
+    "input": "please let fe know",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "please let be know",
+      "distance": 1,
+      "count": 0
+    }
+  },
+  {
+    "id": "typo_phrase_0062",
+    "category": "typo_phrase",
+    "input": "thanf you very much",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "than you very much",
+      "distance": 1,
+      "count": 0
+    }
+  },
+  {
+    "id": "typo_phrase_0063",
+    "category": "typo_phrase",
+    "input": "the weather is nico",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "the weather is nice",
+      "distance": 1,
+      "count": 0
+    }
+  },
+  {
+    "id": "typo_phrase_0064",
+    "category": "typo_phrase",
+    "input": "we went so the",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "we went so the",
+      "distance": 0,
+      "count": 1
+    }
+  },
+  {
+    "id": "typo_phrase_0065",
+    "category": "typo_phrase",
+    "input": "she said hezlo to",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "she said hello to",
+      "distance": 1,
+      "count": 0
+    }
+  },
+  {
+    "id": "typo_phrase_0066",
+    "category": "typo_phrase",
+    "input": "they vame from the",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "they name from the",
+      "distance": 1,
+      "count": 20
+    }
+  },
+  {
+    "id": "typo_phrase_0067",
+    "category": "typo_phrase",
+    "input": "what time us it",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "what time us it",
+      "distance": 0,
+      "count": 2
+    }
+  },
+  {
+    "id": "typo_phrase_0068",
+    "category": "typo_phrase",
+    "input": "where did you gl",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "where did you go",
+      "distance": 1,
+      "count": 0
+    }
+  },
+  {
+    "id": "typo_phrase_0069",
+    "category": "typo_phrase",
+    "input": "when will yod come",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "when will yod come",
+      "distance": 0,
+      "count": 0
+    }
+  },
+  {
+    "id": "typo_phrase_0070",
+    "category": "typo_phrase",
+    "input": "wgo is that person",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "who is that person",
+      "distance": 1,
+      "count": 1
+    }
+  },
+  {
+    "id": "typo_phrase_0071",
+    "category": "typo_phrase",
+    "input": "why did they leame",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "why did they leave",
+      "distance": 1,
+      "count": 0
+    }
+  },
+  {
+    "id": "typo_phrase_0072",
+    "category": "typo_phrase",
+    "input": "can yoh help me",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "can you help me",
+      "distance": 1,
+      "count": 1
+    }
+  },
+  {
+    "id": "typo_phrase_0073",
+    "category": "typo_phrase",
+    "input": "i need snme help",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "i need some help",
+      "distance": 1,
+      "count": 0
+    }
+  },
+  {
+    "id": "typo_phrase_0074",
+    "category": "typo_phrase",
+    "input": "the sun hs shining",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "the sun is shining",
+      "distance": 1,
+      "count": 0
+    }
+  },
+  {
+    "id": "typo_phrase_0075",
+    "category": "typo_phrase",
+    "input": "birds arm singing now",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "birds arm singing now",
+      "distance": 0,
+      "count": 0
+    }
+  },
+  {
+    "id": "typo_phrase_0076",
+    "category": "typo_phrase",
+    "input": "the cat sat on",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "the cat sat on",
+      "distance": 0,
+      "count": 0
+    }
+  },
+  {
+    "id": "typo_phrase_0077",
+    "category": "typo_phrase",
+    "input": "a dog rsn fast",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "a dog run fast",
+      "distance": 1,
+      "count": 0
+    }
+  },
+  {
+    "id": "typo_phrase_0078",
+    "category": "typo_phrase",
+    "input": "ho opened the door",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "to opened the door",
+      "distance": 1,
+      "count": 0
+    }
+  },
+  {
+    "id": "typo_phrase_0079",
+    "category": "typo_phrase",
+    "input": "tse book was good",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "the book was good",
+      "distance": 1,
+      "count": 3
+    }
+  },
+  {
+    "id": "typo_phrase_0080",
+    "category": "typo_phrase",
+    "input": "water is flowing dywn",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "water is flowing down",
+      "distance": 1,
+      "count": 0
+    }
+  },
+  {
+    "id": "known_cases_0081",
+    "category": "known_cases",
+    "input": "whereis th",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "where is the",
+      "distance": 2,
+      "count": 2982670
+    }
+  },
+  {
+    "id": "known_cases_0082",
+    "category": "known_cases",
+    "input": "the bigjest",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "the biggest",
+      "distance": 1,
+      "count": 455882
+    }
+  },
+  {
+    "id": "known_cases_0083",
+    "category": "known_cases",
+    "input": "can yu telepatically",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "can you telepathically",
+      "distance": 2,
+      "count": 0
+    }
+  },
+  {
+    "id": "known_cases_0084",
+    "category": "known_cases",
+    "input": "whereis th acces",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "where is the access",
+      "distance": 3,
+      "count": 634
+    }
+  },
+  {
+    "id": "known_cases_0085",
+    "category": "known_cases",
+    "input": "in te am",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "in team",
+      "distance": 1,
+      "count": 1418754
+    }
+  },
+  {
+    "id": "known_cases_0086",
+    "category": "known_cases",
+    "input": "the aproxtied",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "the pro tied",
+      "distance": 2,
+      "count": 21
+    }
+  },
+  {
+    "id": "known_cases_0087",
+    "category": "known_cases",
+    "input": "the with",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "the with",
+      "distance": 0,
+      "count": 71854210
+    }
+  },
+  {
+    "id": "known_cases_0088",
+    "category": "known_cases",
+    "input": "helo world",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "help world",
+      "distance": 1,
+      "count": 257520
+    }
+  },
+  {
+    "id": "known_cases_0089",
+    "category": "known_cases",
+    "input": "somthing went rong",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "something went long",
+      "distance": 2,
+      "count": 2
+    }
+  },
+  {
+    "id": "known_cases_0090",
+    "category": "known_cases",
+    "input": "i havd a gret day",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "i have a get day",
+      "distance": 2,
+      "count": 0
+    }
+  },
+  {
+    "id": "edge_cases_0091",
+    "category": "edge_cases",
+    "input": "",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "",
+      "distance": 0,
+      "count": 1024908267229
+    }
+  },
+  {
+    "id": "edge_cases_0092",
+    "category": "edge_cases",
+    "input": "hello",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "hello",
+      "distance": 0,
+      "count": 32960381
+    }
+  },
+  {
+    "id": "edge_cases_0093",
+    "category": "edge_cases",
+    "input": "xyzqwk",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "by hawk",
+      "distance": 4,
+      "count": 21341
+    }
+  },
+  {
+    "id": "edge_cases_0094",
+    "category": "edge_cases",
+    "input": "a",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "a",
+      "distance": 0,
+      "count": 9081174698
+    }
+  },
+  {
+    "id": "edge_cases_0095",
+    "category": "edge_cases",
+    "input": "the quick",
+    "maxEditDistance": 2,
+    "expected": {
+      "term": "the quick",
+      "distance": 0,
+      "count": 1931951
+    }
+  }
+]
