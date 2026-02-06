@@ -174,3 +174,16 @@ Findings:
 
 Risks/Test Gaps:
 - No tests cover invalid dictionary index parameters (negative, non-integer, or out-of-range) or malformed numeric count tokens; these cases can silently mis-load data.
+
+---
+
+## 2026-02-06 21:34:26 UTC
+
+Summary: Reviewed current implementation for input validation and dictionary parsing fidelity. Found two gaps in dictionary loading.
+
+Findings:
+- `loadDictionary`/`loadBigramDictionary` validate indices only for `>= 0` but accept non-integer/NaN values, which can silently skip all lines or create `undefined` keys via non-integer indexing. C# would throw on invalid indices; TS should reject non-integer, non-finite inputs (e.g., `Number.isInteger` checks). `symspell-ts/src/symspell.ts:297-335`.
+- `loadDictionary`/`loadBigramDictionary` use `parseInt`, which accepts partial tokens (e.g., `"1e3"` -> `1`). C# `Int64.TryParse` would fail, so this can silently corrupt counts. Use strict integer parsing (regex + `Number`) or verify full-token parse before accepting. `symspell-ts/src/symspell.ts:303,331`.
+
+Risks/Test Gaps:
+- No tests cover invalid/non-integer index arguments or malformed numeric count tokens, so these failure modes remain undetected.

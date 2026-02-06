@@ -288,8 +288,8 @@ export class SymSpell {
    * Merges with any dictionary data already loaded.
    */
   loadDictionary(corpus: string, termIndex: number, countIndex: number, separator?: string): boolean {
-    if (termIndex < 0) throw new RangeError("termIndex must be >= 0");
-    if (countIndex < 0) throw new RangeError("countIndex must be >= 0");
+    if (!Number.isInteger(termIndex) || termIndex < 0) throw new RangeError("termIndex must be a non-negative integer");
+    if (!Number.isInteger(countIndex) || countIndex < 0) throw new RangeError("countIndex must be a non-negative integer");
     // Strip UTF-8 BOM if present
     if (corpus.charCodeAt(0) === 0xFEFF) corpus = corpus.substring(1);
     const staging = new SuggestionStage(16384);
@@ -315,8 +315,8 @@ export class SymSpell {
    * Merges with any dictionary data already loaded.
    */
   loadBigramDictionary(corpus: string, termIndex: number, countIndex: number, separator?: string): boolean {
-    if (termIndex < 0) throw new RangeError("termIndex must be >= 0");
-    if (countIndex < 0) throw new RangeError("countIndex must be >= 0");
+    if (!Number.isInteger(termIndex) || termIndex < 0) throw new RangeError("termIndex must be a non-negative integer");
+    if (!Number.isInteger(countIndex) || countIndex < 0) throw new RangeError("countIndex must be a non-negative integer");
     // Strip UTF-8 BOM if present
     if (corpus.charCodeAt(0) === 0xFEFF) corpus = corpus.substring(1);
     const lines = corpus.split(/\r?\n/);
