@@ -778,7 +778,7 @@ export class SymSpell {
           // v6.7 keep punctuation or apostrophe adjacent to previous word
           if (
             (topResult.length === 1 && isPunctuation(topResult)) ||
-            (topResult.length === 2 && topResult.startsWith("'"))
+            (topResult.length === 2 && topResult.startsWith("\u2019"))
           ) {
             compositions[destinationIndex] = {
               segmentedString: compositions[circularIndex].segmentedString + part,
@@ -824,12 +824,12 @@ export class SymSpell {
 
   // create a non-unique wordlist from sample text
   private parseWords(text: string): string[] {
-    // [\w-[_]] in .NET regex = word chars minus underscore
-    // Compatible with non-latin characters, does not split words at apostrophes
-    const matches = text.toLowerCase().match(/['\u2019\w]+/g);
+    // C# regex: [''\w-[_]]+ — word chars minus underscore, plus apostrophes
+    // JS \w includes underscore, so we use a regex that matches alphanumerics + apostrophes
+    // but treats underscores as separators (matching C# character class subtraction behavior)
+    const matches = text.toLowerCase().match(/['\u2019a-zA-Z0-9\u00C0-\u024F\u1E00-\u1EFF]+/g);
     if (!matches) return [];
-    // Filter out matches that are only underscores
-    return matches.map((m) => m.replace(/_/g, "")).filter((m) => m.length > 0);
+    return matches;
   }
 
   // inexpensive and language independent: only deletes, no transposes + replaces + inserts

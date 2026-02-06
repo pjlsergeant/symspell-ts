@@ -260,4 +260,24 @@ describe("SymSpell - WordSegmentation", () => {
     const result = symSpell.wordSegmentation("inamaboredway");
     expect(result.correctedString.split(" ").length).toBeGreaterThan(2);
   });
+
+  it("should keep curly apostrophe adjacent to word", () => {
+    // U+2019 right single quotation mark should stay attached
+    const result = symSpell.wordSegmentation("it\u2019s");
+    expect(result.correctedString).not.toContain(" \u2019");
+  });
+});
+
+describe("SymSpell - parseWords underscore handling", () => {
+  it("should split on underscores like C# \\w-[_]", () => {
+    const symSpell = new SymSpell();
+    symSpell.createDictionary("foo_bar baz");
+    // "foo" and "bar" should be separate words, not "foobar"
+    const resultFoo = symSpell.lookup("foo", Verbosity.Top, 0);
+    const resultBar = symSpell.lookup("bar", Verbosity.Top, 0);
+    expect(resultFoo.length).toBe(1);
+    expect(resultFoo[0].term).toBe("foo");
+    expect(resultBar.length).toBe(1);
+    expect(resultBar[0].term).toBe("bar");
+  });
 });
