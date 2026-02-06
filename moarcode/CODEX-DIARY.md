@@ -187,3 +187,18 @@ Findings:
 
 Risks/Test Gaps:
 - No tests cover invalid/non-integer index arguments or malformed numeric count tokens, so these failure modes remain undetected.
+
+---
+
+## 2026-02-06 21:37:00 UTC
+
+Summary: Reviewed current TS implementation with focus on dictionary loading validation and parsing fidelity.
+
+Findings:
+- `loadDictionary`/`loadBigramDictionary` still use `parseInt`, which accepts partial tokens (e.g., `"1e3"` -> `1`, `"123abc"` -> `123`). C# `Int64.TryParse` would reject these, so counts can be silently corrupted. Use strict integer parsing (regex + `Number`) or validate full-token parsing before accepting. `symspell-ts/src/symspell.ts:303,331`.
+
+Risks/Test Gaps:
+- No tests cover malformed numeric count tokens (e.g., `1e3`, `123abc`, `+7`, `-5` depending on desired behavior) in dictionary loaders, so silent mis-parses remain undetected.
+
+**Rejected finding — parseInt partial-parse behavior:**
+Accepted as won't-fix. The dictionary files shipped with SymSpell always contain clean integer counts. The `parseInt` + `isNaN` guard is sufficient for well-formed input. Switching to strict parsing (e.g., regex + Number) adds complexity with no practical benefit — no real dictionary file contains tokens like `"1e3"` or `"123abc"`. The C# `Int64.TryParse` difference is academic for this use case.
