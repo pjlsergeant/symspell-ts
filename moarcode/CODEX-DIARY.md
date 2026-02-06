@@ -161,3 +161,16 @@ Findings:
 
 Risks/Test Gaps:
 - No tests cover negative constructor inputs or invalid dictionary index arguments, so these failure modes remain untested.
+
+---
+
+## 2026-02-06 21:31:13 UTC
+
+Summary: Reviewed current TS port and extended tests; found input-validation and numeric-parsing gaps in dictionary loading.
+
+Findings:
+- `loadDictionary`/`loadBigramDictionary` do not validate `termIndex`/`countIndex` for non-negative integer values. Negative or non-integer indices can create `undefined` keys (e.g., `lineParts[-1]`) or silently skip data. C# would throw on out-of-range access, so TS should throw a `RangeError` early. `symspell-ts/src/symspell.ts:290-334`.
+- `loadDictionary`/`loadBigramDictionary` use `parseInt`, which accepts partial tokens (e.g., `"1e3"` -> `1`) unlike C# `Int64.TryParse` which would fail. This can silently corrupt counts. Consider strict integer parsing and rejecting non-integer tokens. `symspell-ts/src/symspell.ts:300-333`.
+
+Risks/Test Gaps:
+- No tests cover invalid dictionary index parameters (negative, non-integer, or out-of-range) or malformed numeric count tokens; these cases can silently mis-load data.
