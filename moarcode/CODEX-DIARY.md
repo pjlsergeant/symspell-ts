@@ -202,3 +202,15 @@ Risks/Test Gaps:
 
 **Rejected finding — parseInt partial-parse behavior:**
 Accepted as won't-fix. The dictionary files shipped with SymSpell always contain clean integer counts. The `parseInt` + `isNaN` guard is sufficient for well-formed input. Switching to strict parsing (e.g., regex + Number) adds complexity with no practical benefit — no real dictionary file contains tokens like `"1e3"` or `"123abc"`. The C# `Int64.TryParse` difference is academic for this use case.
+
+---
+
+## 2026-02-07 10:51:04 UTC
+
+Summary: Reviewed current TypeScript implementation and tests for correctness, plan alignment, and security. No new correctness regressions found relative to the previous review.
+
+Findings:
+- No new bugs or logic errors identified in the core implementation.
+
+Risks/Test Gaps:
+- Tests still depend on dictionary files under `../../SymSpell/SymSpell/` and will fail if the C# reference repo is absent. Consider vendoring these fixtures or guarding tests when the files are missing. `symspell-ts/tests/symspell.test.ts`, `extended-tests/tests/helpers.ts`.
