@@ -273,3 +273,16 @@ Findings:
 
 Risks/Test Gaps:
 - The golden fixture generator is effectively non-runnable in the current repo state due to the stale paths and missing C# inputs; future fixture regeneration cannot be validated without manual fixes or additional documentation.
+
+---
+
+## 2026-02-07 12:35:00 UTC
+
+Summary: Reviewed post-M9.4 state with focus on generator/test tooling and repo layout. Core TS implementation appears unchanged; found generator setup issues that prevent fixture regeneration without manual fixes.
+
+Findings:
+- `tests/extended/generator/FixtureGenerator.csproj` still includes a live `<ProjectReference Include="../../SymSpell/SymSpell/SymSpell.csproj" />` path that no longer exists after M9.1. Building the generator will fail unless the user manually edits the path. Consider commenting it out by default or making the reference conditional with a clear note. `tests/extended/generator/FixtureGenerator.csproj:8-14`.
+- `tests/extended/generator/Program.cs` unconditionally reads `data/noisy_query_en_1000.txt`, which is not present in the repo. This results in a `FileNotFoundException` when generating fixtures. Add a guard with a clear error message and instructions, or include the file in `data/` if it is intended to be required. `tests/extended/generator/Program.cs:16-45, 57`.
+
+Risks/Test Gaps:
+- Fixture regeneration remains non-runnable in a clean checkout without extra manual steps (cloning the C# repo and providing the noisy query file). If fixtures need to be regenerated, this will fail fast without a clear, user-friendly error path.

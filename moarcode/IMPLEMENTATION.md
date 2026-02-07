@@ -148,13 +148,13 @@ All original build milestones are done. The TS port is feature-complete and vali
 ### M9.5: Verify everything works
 
 **Tasks:**
-- [ ] `npm install`
-- [ ] `npm run build` — clean compile
-- [ ] `npm test` — all tests pass (unit + golden)
-- [ ] Run code review
+- [x] `npm install`
+- [x] `npm run build` — clean compile
+- [x] `npm test` — all 1,599 tests pass (unit + golden)
+- [x] Run code review
 
 **Acceptance Criteria:**
-- [ ] Build succeeds with no errors
-- [ ] All tests pass (unit tests + ~1,400 golden tests)
-- [ ] Code review clean
-- [ ] Commit the restructure
+- [x] Build succeeds with no errors
+- [x] All tests pass (unit tests + ~1,400 golden tests)
+- [x] Code review clean
+- [x] Commit the restructure
