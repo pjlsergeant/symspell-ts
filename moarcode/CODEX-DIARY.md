@@ -214,3 +214,17 @@ Findings:
 
 Risks/Test Gaps:
 - Tests still depend on dictionary files under `../../SymSpell/SymSpell/` and will fail if the C# reference repo is absent. Consider vendoring these fixtures or guarding tests when the files are missing. `symspell-ts/tests/symspell.test.ts`, `extended-tests/tests/helpers.ts`.
+
+---
+
+## 2026-02-07 10:57:02 UTC
+
+Summary: Reviewed post-M9.1 repository state (C# source removed, dictionaries extracted). Found broken test fixtures and generator references due to removed `SymSpell/` directory.
+
+Findings:
+- `symspell-ts/tests/symspell.test.ts` still loads dictionaries from `../../SymSpell/SymSpell/*`, but `SymSpell/` was deleted in M9.1. Dictionary-loading and LookupCompound/WordSegmentation tests will now fail to locate fixtures. Update paths to `../../data/` or complete M9.4 path migration. `symspell-ts/tests/symspell.test.ts:140-211`.
+- `extended-tests/tests/helpers.ts` still points to `../../SymSpell/SymSpell/*`, so golden tests cannot load dictionaries after M9.1. Update to `../../data/` during the M9.4 import-path fix. `extended-tests/tests/helpers.ts:19-23`.
+- `extended-tests/generator/FixtureGenerator.csproj` still references the deleted C# project via `<ProjectReference Include="../../SymSpell/SymSpell/SymSpell.csproj" />`. Generator builds will now fail; per M9.4, this should be commented out with a note on cloning the C# repo for regeneration. `extended-tests/generator/FixtureGenerator.csproj:8`.
+
+Risks/Test Gaps:
+- Until M9.4 import-path updates are applied, the current repo state cannot run unit or golden tests because the dictionary fixtures are missing at the old paths.
