@@ -16,8 +16,13 @@
     "test": "vitest run",
     "test:watch": "vitest"
   },
+  "files": [
+    "dist",
+    "data"
+  ],
   "license": "MIT",
   "devDependencies": {
+    "@types/node": "^25.2.1",
     "typescript": "^5.7.0",
     "vitest": "^3.0.0"
   }

@@ -12,15 +12,13 @@ Symmetric delete spelling correction algorithm — 1 million times faster than t
 
 ## Usage
 
+The package bundles English frequency dictionaries (82,765 words + 243,342 bigrams). Load them with a single call:
+
 ```typescript
-import { SymSpell, Verbosity } from "symspell-ts";
-import { readFileSync } from "node:fs";
+import { SymSpell, Verbosity, loadDefaultDictionaries } from "symspell-ts";
 
-const symSpell = new SymSpell(83000, 2, 7);
-
-// Load a frequency dictionary (one word per line: "word count")
-const dict = readFileSync("frequency_dictionary_en_82_765.txt", "utf-8");
-symSpell.loadDictionary(dict, 0, 1);
+const symSpell = new SymSpell();
+loadDefaultDictionaries(symSpell);
 
 // Single-word correction
 const suggestions = symSpell.lookup("helo", Verbosity.Top, 2);
@@ -30,25 +28,37 @@ console.log(suggestions[0].term); // "hello"
 const result = symSpell.wordSegmentation("thequickbrownfox");
 console.log(result.correctedString); // "the quick brown fox"
 
-// Compound correction (requires bigram dictionary)
-const bigrams = readFileSync("frequency_bigramdictionary_en_243_342.txt", "utf-8");
-symSpell.loadBigramDictionary(bigrams, 0, 2);
+// Compound correction
 const compound = symSpell.lookupCompound("whereis th");
 console.log(compound[0].term); // "where is the"
 ```
 
-## Dictionary Files
+## Custom Dictionaries
 
-This package does not bundle dictionary files. Use the frequency dictionaries from the original SymSpell repository:
+You can load your own frequency dictionaries instead of (or in addition to) the bundled ones. Dictionary files should have one entry per line in the format `word count`, separated by a space.
 
-- `frequency_dictionary_en_82_765.txt` — 82,765 English words with frequency counts
-- `frequency_bigramdictionary_en_243_342.txt` — 243,342 bigrams with frequency counts (needed for `lookupCompound`)
+```typescript
+import { SymSpell, Verbosity } from "symspell-ts";
+import { readFileSync } from "node:fs";
 
-Both are available at https://github.com/wolfgarbe/symspell
+const symSpell = new SymSpell(83000, 2, 7);
+
+// Load a unigram frequency dictionary
+const dict = readFileSync("my_dictionary.txt", "utf-8");
+symSpell.loadDictionary(dict, 0, 1);
+
+// Optionally load a bigram dictionary (needed for lookupCompound)
+const bigrams = readFileSync("my_bigrams.txt", "utf-8");
+symSpell.loadBigramDictionary(bigrams, 0, 2);
+```
+
+Frequency dictionaries for multiple languages are available at [SymSpell/SymSpell.FrequencyDictionary](https://github.com/wolfgarbe/symspell/tree/master/SymSpell.FrequencyDictionary).
 
 ## API
 
 ### `new SymSpell(initialCapacity?, maxDictionaryEditDistance?, prefixLength?, countThreshold?, compactLevel?)`
+
+### `loadDefaultDictionaries(symSpell): void`
 
 ### `symSpell.loadDictionary(corpus, termIndex, countIndex, separator?): boolean`
 
