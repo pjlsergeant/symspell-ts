@@ -258,3 +258,18 @@ Findings:
 
 Risks/Test Gaps:
 - Current test suite and fixture generator are effectively non-runnable due to path regressions; no automated safety net exists until M9.4 fixes land.
+
+---
+
+## 2026-02-07 11:06:20 UTC
+
+Summary: Reviewed post-M9.4 state for generator/test path correctness and plan alignment. Core TS code looks unchanged; fixture generator still references deleted paths.
+
+Findings:
+- `tests/extended/generator/FixtureGenerator.csproj` still has an active `<ProjectReference Include="../../SymSpell/SymSpell/SymSpell.csproj" />`. The SymSpell repo was deleted in M9.1, so the generator project cannot build in this repo state. Per M9.4, this reference should be commented out or made conditional with a clear note. `tests/extended/generator/FixtureGenerator.csproj:8-14`.
+- `tests/extended/generator/Program.cs` still hardcodes paths to the deleted `SymSpell/` repo and the old `extended-tests/fixtures` directory. After the restructure, dictionaries live under `data/` and fixtures under `tests/extended/fixtures`, so running the generator will fail unless these paths are updated. `tests/extended/generator/Program.cs:10-14`.
+- `tests/extended/generator/Program.cs` depends on `SymSpell/SymSpell.Benchmark/test_data/noisy_query_en_1000.txt`, which no longer exists in this repo after M9.1. Fixture generation now requires cloning the C# repo (or vendoring this file). Add a guard with a clear error or update documentation to reflect the external dependency. `tests/extended/generator/Program.cs:12-14`.
+- Plan deviation: `moarcode/IMPLEMENTATION.md` still shows M9.1–M9.4 tasks unchecked even though commits M9.1–M9.4 exist in git history, leaving the plan out of sync with actual progress. `moarcode/IMPLEMENTATION.md`.
+
+Risks/Test Gaps:
+- The golden fixture generator is effectively non-runnable in the current repo state due to the stale paths and missing C# inputs; future fixture regeneration cannot be validated without manual fixes or additional documentation.

@@ -7,11 +7,14 @@ using System.Text.Json.Serialization;
 
 class Program
 {
-    static readonly string RepoRoot = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", ".."));
-    static readonly string DictPath = Path.Combine(RepoRoot, "SymSpell", "SymSpell", "frequency_dictionary_en_82_765.txt");
-    static readonly string BigramPath = Path.Combine(RepoRoot, "SymSpell", "SymSpell", "frequency_bigramdictionary_en_243_342.txt");
-    static readonly string NoisyQueryPath = Path.Combine(RepoRoot, "SymSpell", "SymSpell.Benchmark", "test_data", "noisy_query_en_1000.txt");
-    static readonly string FixturesDir = Path.Combine(RepoRoot, "extended-tests", "fixtures");
+    static readonly string RepoRoot = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", ".."));
+    static readonly string DictPath = Path.Combine(RepoRoot, "data", "frequency_dictionary_en_82_765.txt");
+    static readonly string BigramPath = Path.Combine(RepoRoot, "data", "frequency_bigramdictionary_en_243_342.txt");
+    // The noisy query file is part of the C# SymSpell benchmark suite.
+    // To regenerate, clone https://github.com/wolfgarbe/SymSpell.git and
+    // copy SymSpell.Benchmark/test_data/noisy_query_en_1000.txt here.
+    static readonly string NoisyQueryPath = Path.Combine(RepoRoot, "data", "noisy_query_en_1000.txt");
+    static readonly string FixturesDir = Path.Combine(RepoRoot, "tests", "extended", "fixtures");
 
     static readonly JsonSerializerOptions JsonOpts = new()
     {
