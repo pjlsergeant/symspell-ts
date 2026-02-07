@@ -2,7 +2,7 @@
 
 TypeScript port of [SymSpell](https://github.com/wolfgarbe/symspell) v6.7.3 by Wolf Garbe.
 
-Symmetric delete spelling correction algorithm — 1 million times faster than traditional approaches.
+This is a vibe-coded port using [moarcode](https://github.com/pjlsergeant/moarcode). You should assume it'll blow up your computer and is not fit for any purpose whatsoever.
 
 ## Features
 
