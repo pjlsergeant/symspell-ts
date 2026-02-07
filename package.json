@@ -1,6 +1,6 @@
 {
   "name": "symspell-ts",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "description": "TypeScript port of SymSpell — symmetric delete spelling correction algorithm",
   "type": "module",
   "main": "./dist/index.js",
@@ -11,8 +11,22 @@
       "types": "./dist/index.d.ts"
     }
   },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/pjlsergeant/symspell-ts.git"
+  },
+  "keywords": [
+    "symspell",
+    "spelling",
+    "spellcheck",
+    "autocorrect",
+    "word-segmentation",
+    "edit-distance",
+    "fuzzy-matching"
+  ],
   "scripts": {
     "build": "tsc",
+    "prepublishOnly": "npm run build",
     "test": "vitest run",
     "test:watch": "vitest"
   },
@@ -20,6 +34,9 @@
     "dist",
     "data"
   ],
+  "engines": {
+    "node": ">=16"
+  },
   "license": "MIT",
   "devDependencies": {
     "@types/node": "^25.2.1",
