@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { getSymSpell, loadFixture } from "./helpers.js";
-import type { SymSpell } from "../../symspell-ts/src/symspell.js";
+import type { SymSpell } from "../../src/symspell.js";
 
 interface CompoundExpected {
   term: string;

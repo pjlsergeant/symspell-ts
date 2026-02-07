@@ -1,5 +1,5 @@
-import { SymSpell } from "../../symspell-ts/src/symspell.js";
-import { Verbosity } from "../../symspell-ts/src/verbosity.js";
+import { SymSpell } from "../../src/symspell.js";
+import { Verbosity } from "../../src/verbosity.js";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,11 +16,11 @@ export function getSymSpell(): SymSpell {
 
   const dictPath = path.resolve(
     __dirname,
-    "../../SymSpell/SymSpell/frequency_dictionary_en_82_765.txt"
+    "../../data/frequency_dictionary_en_82_765.txt"
   );
   const bigramPath = path.resolve(
     __dirname,
-    "../../SymSpell/SymSpell/frequency_bigramdictionary_en_243_342.txt"
+    "../../data/frequency_bigramdictionary_en_243_342.txt"
   );
 
   const dictContent = fs.readFileSync(dictPath, "utf-8");
@@ -33,7 +33,7 @@ export function getSymSpell(): SymSpell {
 }
 
 export function loadFixture<T>(filename: string): T {
-  const fixturePath = path.resolve(__dirname, "../fixtures", filename);
+  const fixturePath = path.resolve(__dirname, "fixtures", filename);
   const raw = fs.readFileSync(fixturePath, "utf-8");
   return JSON.parse(raw) as T;
 }

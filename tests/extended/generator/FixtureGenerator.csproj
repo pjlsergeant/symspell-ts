@@ -5,6 +5,12 @@
     <LangVersion>preview</LangVersion>
   </PropertyGroup>
   <ItemGroup>
+    <!--
+      To regenerate golden fixtures, clone the C# SymSpell repo and update
+      the path below:
+        git clone https://github.com/wolfgarbe/SymSpell.git /path/to/SymSpell
+      Then set Include to point at the cloned SymSpell.csproj.
+    -->
     <ProjectReference Include="../../SymSpell/SymSpell/SymSpell.csproj" />
   </ItemGroup>
 </Project>

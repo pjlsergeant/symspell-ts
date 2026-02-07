@@ -242,3 +242,19 @@ Findings:
 
 Risks/Test Gaps:
 - Until M9.3/M9.4 update import paths and fixture locations, both unit and golden tests are effectively non-runnable in this repo state.
+
+---
+
+## 2026-02-07 11:02:48 UTC
+
+Summary: Reviewed post-M9.3 repo state. Core implementation still looks intact, but multiple path fixes from M9.4 are missing, so tests/generator are broken and vitest timeout isn't applied.
+
+Findings:
+- `tests/symspell.test.ts` still loads dictionaries from `../../SymSpell/SymSpell/*` even though `SymSpell/` was deleted in M9.1. These tests will throw on file read. Update to `../data/*`. `tests/symspell.test.ts:64-135, 147-192`.
+- `tests/extended/helpers.ts` still imports from `../../symspell-ts/src/*` and loads dictionaries from `../../SymSpell/SymSpell/*`. Both paths are now invalid after M9.2/M9.1. Also, fixtures are now under `tests/extended/fixtures`, but the helper still resolves `../fixtures`, which points at a non-existent `tests/fixtures` directory. `tests/extended/helpers.ts:1-38`.
+- `tests/extended/golden-lookup.test.ts`, `golden-compound.test.ts`, and `golden-segmentation.test.ts` still type-import `SymSpell` from `../../symspell-ts/src/symspell.js`, which no longer exists. `tests/extended/golden-*.test.ts:3`.
+- `tests/extended/generator/FixtureGenerator.csproj` still references the deleted C# project at `../../SymSpell/SymSpell/SymSpell.csproj`. Generator builds will fail until the reference is commented with guidance per M9.4. `tests/extended/generator/FixtureGenerator.csproj:8`.
+- `vitest.config.ts` lacks the `testTimeout: 60000` setting required for the golden tests per M9.4. This can cause long-running golden tests to time out under default settings. `vitest.config.ts`.
+
+Risks/Test Gaps:
+- Current test suite and fixture generator are effectively non-runnable due to path regressions; no automated safety net exists until M9.4 fixes land.

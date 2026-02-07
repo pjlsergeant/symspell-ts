@@ -137,7 +137,7 @@ describe("SymSpell - Dictionary Loading", () => {
     symSpell = new SymSpell(83000, 2, 7);
     const dictPath = path.resolve(
       __dirname,
-      "../../SymSpell/SymSpell/frequency_dictionary_en_82_765.txt"
+      "../data/frequency_dictionary_en_82_765.txt"
     );
     const dictContent = fs.readFileSync(dictPath, "utf-8");
     symSpell.loadDictionary(dictContent, 0, 1);
@@ -170,11 +170,11 @@ describe("SymSpell - LookupCompound", () => {
     symSpell = new SymSpell(83000, 2, 7);
     const dictPath = path.resolve(
       __dirname,
-      "../../SymSpell/SymSpell/frequency_dictionary_en_82_765.txt"
+      "../data/frequency_dictionary_en_82_765.txt"
     );
     const bigramPath = path.resolve(
       __dirname,
-      "../../SymSpell/SymSpell/frequency_bigramdictionary_en_243_342.txt"
+      "../data/frequency_bigramdictionary_en_243_342.txt"
     );
     const dictContent = fs.readFileSync(dictPath, "utf-8");
     const bigramContent = fs.readFileSync(bigramPath, "utf-8");
@@ -208,7 +208,7 @@ describe("SymSpell - WordSegmentation", () => {
     symSpell = new SymSpell(83000, 2, 7);
     const dictPath = path.resolve(
       __dirname,
-      "../../SymSpell/SymSpell/frequency_dictionary_en_82_765.txt"
+      "../data/frequency_dictionary_en_82_765.txt"
     );
     const dictContent = fs.readFileSync(dictPath, "utf-8");
     symSpell.loadDictionary(dictContent, 0, 1);
